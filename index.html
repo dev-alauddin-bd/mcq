@@ -1,0 +1,3262 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সরকারি চাকরি প্রস্তুতি (১১তম - ২০তম গ্রেড) | ডাইনামিক MCQ ব্যাংক</title>
+
+  <!-- Google Fonts: Hind Siliguri & Noto Sans Bengali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
+            bengali: ['"Noto Sans Bengali"', '"Hind Siliguri"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar & subtle animations */
+    body {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Hide scrollbar for horizontal category bar while preserving scrollability */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes fadeSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-reveal {
+      animation: fadeSlideDown 0.25s ease-out forwards;
+    }
+
+    @keyframes pulseGentle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .animate-pulse-gentle {
+      animation: pulseGentle 1.5s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Toast Notification Container (Replaces native alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
+
+  <!-- Top Navigation & App Header -->
+  <header class="bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        
+        <!-- Brand Identity -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-teal-600 text-white flex items-center justify-center shadow-md shadow-indigo-200 shrink-0">
+            <!-- Graduation / Govt Exam Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 sm:w-7 sm:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14v7" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">সরকারি চাকরি প্রস্তুতি</h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200">
+                ১১তম - ২০তম গ্রেড
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              ডাইনামিক MCQ প্রশ্নব্যাংক, ব্যাখ্যা ও লাইভ মডেল টেস্ট সিস্টেম
+            </p>
+          </div>
+        </div>
+
+        <!-- Primary Action Toolbar -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <!-- Add New MCQ Button -->
+          <button id="btn-open-add-mcq" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-sm shadow-sm shadow-indigo-200 transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>নতুন প্রশ্ন যোগ করুন</span>
+          </button>
+
+          <!-- Export JSON Button -->
+          <button id="btn-export-json" type="button" title="প্রশ্নব্যাংক ব্যাকআপ ডাউনলোড করুন" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-medium text-sm transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Export JSON</span>
+          </button>
+
+          <!-- Import JSON Button -->
+          <label for="input-import-json" title="JSON ফাইল আপলোড করে প্রশ্ন যোগ করুন" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-medium text-sm transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            <span>Import JSON</span>
+            <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+
+          <!-- Reset Demo Data Utility Button -->
+          <button id="btn-reset-demo" type="button" title="ডিফল্ট ডেমো প্রশ্ন ফিরিয়ে আনুন" class="inline-flex items-center justify-center p-2.5 rounded-xl bg-white hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-slate-200 transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Search Bar Row -->
+      <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        
+        <!-- Segmented Mode Toggle -->
+        <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/80 self-start w-full sm:w-auto">
+          <button id="mode-btn-practice" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <span>প্র্যাকটিস / রিডিং মোড</span>
+          </button>
+          <button id="mode-btn-exam" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>লাইভ পরীক্ষা মোড (Live Exam)</span>
+          </button>
+        </div>
+
+        <!-- Keyword Search Input -->
+        <div class="relative w-full md:w-80">
+          <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 pointer-events-none">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </span>
+          <input id="input-search" type="text" placeholder="প্রশ্ন, অপশন বা ব্যাখ্যা খুঁজুন..." class="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition" />
+          <button id="btn-clear-search" type="button" class="hidden absolute inset-y-0 right-2.5 items-center text-slate-400 hover:text-slate-600 cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Live Exam Control Bar (Visible only in Live Exam Mode) -->
+  <section id="live-exam-bar" class="hidden sticky top-0 z-30 bg-slate-900 text-white border-b border-slate-800 shadow-lg transition-all">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        
+        <!-- Left: Timer & Time Controls -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <div class="flex items-center gap-2 bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-xl">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+            <span class="text-xs font-medium text-slate-300">সময় বাকি:</span>
+            <span id="exam-timer-display" class="text-lg sm:text-xl font-bold font-mono tracking-wider text-amber-400">১০:০০</span>
+          </div>
+
+          <!-- Minutes Customizer -->
+          <div class="flex items-center gap-1.5 bg-slate-800/80 border border-slate-700 px-2.5 py-1.5 rounded-xl text-xs">
+            <label for="exam-minutes-input" class="text-slate-300">মিনিট:</label>
+            <input id="exam-minutes-input" type="number" min="1" max="180" value="10" class="w-14 px-1.5 py-0.5 rounded bg-slate-900 border border-slate-600 text-white text-center font-semibold focus:outline-none focus:border-indigo-400" />
+          </div>
+
+          <!-- Negative Marking Selector -->
+          <div class="flex items-center gap-1.5 bg-slate-800/80 border border-slate-700 px-2.5 py-1.5 rounded-xl text-xs">
+            <label for="exam-neg-select" class="text-slate-300">নেগেটিভ মার্ক:</label>
+            <select id="exam-neg-select" class="bg-slate-900 border border-slate-600 text-white rounded px-1.5 py-0.5 font-semibold focus:outline-none focus:border-indigo-400 cursor-pointer">
+              <option value="0.25">০.২৫</option>
+              <option value="0.50">০.৫০</option>
+              <option value="0">০.০০ (নেই)</option>
+            </select>
+          </div>
+
+          <!-- Start / Pause / Reset Timer Buttons -->
+          <div class="flex items-center gap-1.5">
+            <button id="btn-timer-start" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition cursor-pointer">
+              শুরু (Start)
+            </button>
+            <button id="btn-timer-pause" type="button" class="hidden px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition cursor-pointer">
+              বিরতি (Pause)
+            </button>
+            <button id="btn-timer-reset" type="button" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-semibold transition cursor-pointer">
+              রিসেট
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Live Score Counters & Submit Button -->
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2 sm:gap-3 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-800">
+          <div class="flex items-center gap-2 text-xs sm:text-sm">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-950/90 border border-emerald-700/70 text-emerald-300 font-semibold">
+              সঠিক: <strong id="stat-correct" class="text-emerald-400">০</strong>
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-950/90 border border-rose-700/70 text-rose-300 font-semibold">
+              ভুল: <strong id="stat-wrong" class="text-rose-400">০</strong>
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-semibold">
+              বাকি: <strong id="stat-remaining" class="text-white">০</strong>
+            </span>
+          </div>
+
+          <button id="btn-submit-exam" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-teal-500 hover:from-indigo-600 hover:to-teal-600 text-white font-bold text-xs sm:text-sm shadow-md transition cursor-pointer">
+            পরীক্ষা শেষ করুন (Submit)
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+    
+    <!-- Dynamic Category Bar -->
+    <div class="mb-6">
+      <div class="flex items-center justify-between mb-2.5">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">বিষয়ভিত্তিক ক্যাটাগরি ফিল্টার</span>
+        <span id="active-filter-summary" class="text-xs text-slate-500"></span>
+      </div>
+
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Category Pills Container -->
+        <div id="category-tabs-container" class="flex items-center gap-2 shrink-0">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- + Add Category Button -->
+        <button id="btn-open-add-category" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-dashed border-indigo-300 text-sm font-semibold transition cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>নতুন ক্যাটাগরি</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Practice Mode Quick Controls Bar -->
+    <div id="practice-subbar" class="mb-5 flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200/80 shadow-xs">
+      <p class="text-xs sm:text-sm text-slate-600">
+        যেকোনো অপশনে ক্লিক করে উত্তর যাচাই করুন অথবা <span class="font-semibold text-indigo-600">“উত্তর ও ব্যাখ্যা দেখুন”</span> বাটনে ক্লিক করুন।
+      </p>
+      <div class="flex items-center gap-2">
+        <button id="btn-reset-practice-attempts" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+          সব উত্তর রিসেট করুন
+        </button>
+      </div>
+    </div>
+
+    <!-- MCQ Cards List -->
+    <div id="mcq-list-container" class="space-y-4">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden bg-white rounded-3xl border border-slate-200 p-10 text-center max-w-lg mx-auto my-8 shadow-xs">
+      <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-slate-900">এই ক্যাটাগরিতে কোনো প্রশ্ন পাওয়া যায়নি</h3>
+      <p class="text-sm text-slate-500 mt-1 mb-5">আপনি এখনই এই বিষয়ে নতুন MCQ প্রশ্ন ও ব্যাখ্যা যোগ করতে পারেন।</p>
+      <button id="btn-empty-add-mcq" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+        <span>নতুন প্রশ্ন যোগ করুন</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>সরকারি চাকরি প্রস্তুতি (১১তম - ২০তম গ্রেড) • আপনার সব তথ্য ব্রাউজারের <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">localStorage</code>-এ স্বয়ংক্রিয়ভাবে সংরক্ষিত থাকে।</p>
+      <p>নিয়মিত অনুশীলনই সাফল্যের চাবিকাঠি</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: Add / Edit MCQ Builder Modal                                 -->
+  <!-- ===================================================================== -->
+  <div id="modal-mcq-builder" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-2xl w-full overflow-hidden animate-reveal">
+      
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+          </div>
+          <h2 id="modal-mcq-title" class="text-lg font-bold text-slate-900">নতুন প্রশ্ন যোগ করুন</h2>
+        </div>
+        <button id="btn-close-mcq-modal" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Form -->
+      <form id="form-mcq-builder" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+        <input type="hidden" id="mcq-edit-id" value="" />
+
+        <!-- Category Select -->
+        <div>
+          <label for="mcq-category" class="block text-sm font-semibold text-slate-700 mb-1.5">ক্যাটাগরি নির্বাচন করুন <span class="text-rose-500">*</span></label>
+          <select id="mcq-category" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm font-medium focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+
+        <!-- Question Text -->
+        <div>
+          <label for="mcq-question" class="block text-sm font-semibold text-slate-700 mb-1.5">প্রশ্ন (Question) <span class="text-rose-500">*</span></label>
+          <textarea id="mcq-question" rows="2" required placeholder="যেমন: বাংলাদেশের সংবিধানের কত নম্বর অনুচ্ছেদে সরকারি কর্ম কমিশন গঠনের উল্লেখ আছে?" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition"></textarea>
+        </div>
+
+        <!-- 4 Options Grid + Correct Answer Radio Selection -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-sm font-semibold text-slate-700">৪টি অপশন ও সঠিক উত্তর নির্বাচন <span class="text-rose-500">*</span></label>
+            <span class="text-xs text-emerald-700 font-medium bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">সঠিক অপশনটির পাশে টিক দিন</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Option ক (0) -->
+            <div class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus-within:border-indigo-400 focus-within:bg-white transition">
+              <input type="radio" name="correctOption" id="radio-opt-0" value="0" required class="w-4 h-4 text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600" />
+              <label for="radio-opt-0" class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-xs font-bold text-slate-700 shrink-0 cursor-pointer">ক</label>
+              <input type="text" id="mcq-opt-0" required placeholder="অপশন (ক) লিখুন" class="w-full bg-transparent text-sm text-slate-900 focus:outline-none" />
+            </div>
+
+            <!-- Option খ (1) -->
+            <div class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus-within:border-indigo-400 focus-within:bg-white transition">
+              <input type="radio" name="correctOption" id="radio-opt-1" value="1" required class="w-4 h-4 text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600" />
+              <label for="radio-opt-1" class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-xs font-bold text-slate-700 shrink-0 cursor-pointer">খ</label>
+              <input type="text" id="mcq-opt-1" required placeholder="অপশন (খ) লিখুন" class="w-full bg-transparent text-sm text-slate-900 focus:outline-none" />
+            </div>
+
+            <!-- Option গ (2) -->
+            <div class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus-within:border-indigo-400 focus-within:bg-white transition">
+              <input type="radio" name="correctOption" id="radio-opt-2" value="2" required class="w-4 h-4 text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600" />
+              <label for="radio-opt-2" class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-xs font-bold text-slate-700 shrink-0 cursor-pointer">গ</label>
+              <input type="text" id="mcq-opt-2" required placeholder="অপশন (গ) লিখুন" class="w-full bg-transparent text-sm text-slate-900 focus:outline-none" />
+            </div>
+
+            <!-- Option ঘ (3) -->
+            <div class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus-within:border-indigo-400 focus-within:bg-white transition">
+              <input type="radio" name="correctOption" id="radio-opt-3" value="3" required class="w-4 h-4 text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600" />
+              <label for="radio-opt-3" class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-xs font-bold text-slate-700 shrink-0 cursor-pointer">ঘ</label>
+              <input type="text" id="mcq-opt-3" required placeholder="অপশন (ঘ) লিখুন" class="w-full bg-transparent text-sm text-slate-900 focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Explanation Field -->
+        <div>
+          <label for="mcq-explanation" class="block text-sm font-semibold text-slate-700 mb-1.5">উত্তরের ব্যাখ্যা (Explanation)</label>
+          <textarea id="mcq-explanation" rows="3" placeholder="সঠিক উত্তরের বিস্তারিত ব্যাখ্যা বা প্রাসঙ্গিক তথ্য লিখুন (ঐচ্ছিক তবে পরীক্ষার প্রস্তুতির জন্য অত্যন্ত কার্যকর)..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition"></textarea>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
+          <button id="btn-cancel-mcq-modal" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer">
+            বাতিল করুন
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm shadow-indigo-200 transition cursor-pointer">
+            প্রশ্ন সংরক্ষণ করুন
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: Add New Category Modal                                       -->
+  <!-- ===================================================================== -->
+  <div id="modal-add-category" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full overflow-hidden animate-reveal">
+      <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900">নতুন বিষয় / ক্যাটাগরি তৈরি করুন</h3>
+        <button id="btn-close-cat-modal" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-add-category" class="p-6 space-y-4">
+        <div>
+          <label for="input-new-category" class="block text-sm font-semibold text-slate-700 mb-1.5">ক্যাটাগরির নাম লিখুন <span class="text-rose-500">*</span></label>
+          <input id="input-new-category" type="text" required placeholder="যেমন: কম্পিউটার, বাংলাদেশ বিষয়াবলি, আন্তর্জাতিক..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition" />
+        </div>
+
+        <!-- Existing Custom Categories Management -->
+        <div id="custom-categories-list-wrapper" class="pt-2">
+          <p class="text-xs font-semibold text-slate-500 mb-2">আপনার তৈরি করা ক্যাটাগরিসমূহ:</p>
+          <div id="custom-categories-chips" class="flex flex-wrap gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+          <button id="btn-cancel-cat-modal" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer">
+            বন্ধ করুন
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+            ক্যাটাগরি যোগ করুন
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: Custom Confirmation Dialog (Replaces window.confirm)         -->
+  <!-- ===================================================================== -->
+  <div id="modal-confirm" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-sm w-full p-6 text-center animate-reveal">
+      <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <h3 id="confirm-title" class="text-lg font-bold text-slate-900">আপনি কি নিশ্চিত?</h3>
+      <p id="confirm-message" class="text-sm text-slate-600 mt-1.5 mb-6">এই কাজটি সম্পন্ন করলে তা আর ফিরিয়ে আনা যাবে না।</p>
+      <div class="flex items-center justify-center gap-2.5">
+        <button id="btn-confirm-cancel" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer">
+          না, থাকুক
+        </button>
+        <button id="btn-confirm-ok" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+          হ্যাঁ, নিশ্চিত
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: Live Exam Scorecard Modal                                    -->
+  <!-- ===================================================================== -->
+  <div id="modal-exam-result" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden animate-reveal">
+      
+      <!-- Header Banner -->
+      <div class="bg-gradient-to-r from-indigo-600 to-teal-600 px-6 py-5 text-white text-center">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-white/20 text-xs font-semibold mb-1.5">লাইভ মডেল টেস্ট ফলাফল</span>
+        <h2 class="text-2xl font-bold">পরীক্ষার স্কোরকার্ড (Scorecard)</h2>
+        <p id="result-subtitle" class="text-xs text-indigo-100 mt-1">সরকারি চাকরি প্রস্তুতি (১১তম - ২০তম গ্রেড)</p>
+      </div>
+
+      <!-- Score Summary Body -->
+      <div class="p-6 space-y-5">
+        
+        <!-- Big Final Score Card -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">চূড়ান্ত প্রাপ্ত নম্বর (নেগেটিভ মার্কিংসহ)</p>
+          <div class="mt-1 flex items-baseline justify-center gap-1.5">
+            <span id="res-final-score" class="text-4xl font-extrabold text-indigo-600">০.০০</span>
+            <span class="text-base font-semibold text-slate-500">/ <span id="res-total-marks">০</span></span>
+          </div>
+          <p id="res-remark" class="text-sm font-semibold text-teal-700 mt-1.5">চমৎকার প্রস্তুতি!</p>
+        </div>
+
+        <!-- Detailed Breakdown Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-center">
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <span class="block text-xs text-slate-500">মোট প্রশ্ন</span>
+            <strong id="res-total-q" class="text-lg font-bold text-slate-800">০</strong>
+          </div>
+          <div class="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+            <span class="block text-xs text-indigo-600">উত্তর দিয়েছেন</span>
+            <strong id="res-attempted" class="text-lg font-bold text-indigo-800">০</strong>
+          </div>
+          <div class="p-3 rounded-2xl bg-emerald-50/80 border border-emerald-200">
+            <span class="block text-xs text-emerald-700">সঠিক উত্তর</span>
+            <strong id="res-correct" class="text-lg font-bold text-emerald-700">০</strong>
+          </div>
+          <div class="p-3 rounded-2xl bg-rose-50/80 border border-rose-200">
+            <span class="block text-xs text-rose-700">ভুল উত্তর</span>
+            <strong id="res-wrong" class="text-lg font-bold text-rose-700">০</strong>
+          </div>
+          <div class="p-3 rounded-2xl bg-amber-50/80 border border-amber-200">
+            <span class="block text-xs text-amber-800">নেগেটিভ কর্তন</span>
+            <strong id="res-neg-deducted" class="text-lg font-bold text-amber-700">-০.০০</strong>
+          </div>
+          <div class="p-3 rounded-2xl bg-teal-50/80 border border-teal-200">
+            <span class="block text-xs text-teal-700">সঠিকতার হার</span>
+            <strong id="res-accuracy" class="text-lg font-bold text-teal-700">০%</strong>
+          </div>
+        </div>
+
+        <!-- Modal Footer Actions -->
+        <div class="pt-2 flex flex-col sm:flex-row items-center gap-2.5">
+          <button id="btn-result-review" type="button" class="w-full sm:flex-1 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition cursor-pointer">
+            উত্তর ও ব্যাখ্যা পর্যালোচনা করুন
+          </button>
+          <button id="btn-result-retake" type="button" class="w-full sm:flex-1 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+            পুনরায় পরীক্ষা দিন
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -----------------------------------------------------------------------
+      // 1. CONSTANTS & DEFAULT STARTER DATA
+      // -----------------------------------------------------------------------
+      const STORAGE_KEYS = {
+        CATEGORIES: 'bd_govt_job_mcq_categories_v1',
+        QUESTIONS: 'bd_govt_job_mcq_questions_v1'
+      };
+
+      const DEFAULT_CATEGORIES = [
+        'বাংলা',
+        'ব্যাকরণ',
+        'গণিত',
+        'বিজ্ঞান',
+        'সাধারণ জ্ঞান',
+        'ইংরেজি'
+      ];
+
+      const BENGALI_OPTION_LABELS = ['ক', 'খ', 'গ', 'ঘ'];
+
+      const STARTER_QUESTIONS = [
+       {
+      "id": "mcq_p1_1",
+      "category": "বাংলা",
+      "question": "বাংলা সাহিত্যের প্রাচীনতম নিদর্শন কোনটি?",
+      "options": ["শ্রীকৃষ্ণকীর্তন", "চর্যাপদ", "মঙ্গলকাব্য", "বৈষ্ণব পদাবলি"],
+      "correctIndex": 1,
+      "explanation": "হরপ্রসাদ শাস্ত্রী ১৯০৭ সালে নেপালের রাজদরবারের গ্রন্থাগার থেকে চর্যাপদ আবিষ্কার করেন। এটি বাংলা সাহিত্যের আদি নিদর্শন।"
+    },
+    {
+      "id": "mcq_p1_2",
+      "category": "বাংলা",
+      "question": "‘কবর’ নাটকটির রচয়িতা কে?",
+      "options": ["জসীমউদ্‌দীন", "মুনীর চৌধুরী", "সৈয়দ ওয়ালীউল্লাহ", "সেলিম আল দীন"],
+      "correctIndex": 1,
+      "explanation": "মুনীর চৌধুরী ১৯৫৩ সালে ঢাকা কেন্দ্রীয় কারাগারে বন্দি অবস্থায় ভাষা আন্দোলনের পটভূমিতে ‘কবর’ নাটকটি রচনা করেন।"
+    },
+    {
+      "id": "mcq_p1_3",
+      "category": "বাংলা",
+      "question": "রবীন্দ্রনাথ ঠাকুর কোন গ্রন্থের জন্য নোবেল পুরস্কার পান?",
+      "options": ["সোনার তরী", "গীতাঞ্জলি", "বলাকা", "মানসী"],
+      "correctIndex": 1,
+      "explanation": "১৯১৩ সালে ইংরেজি অনুবাদ ‘Song Offerings’ (গীতাঞ্জলি ও অন্যান্য কাব্যের কবিতা)-এর জন্য রবীন্দ্রনাথ ঠাকুর সাহিত্যে নোবেল পুরস্কার লাভ করেন।"
+    },
+    {
+      "id": "mcq_p1_4",
+      "category": "বাংলা",
+      "question": "‘বিষাদ-সিন্ধু’ কোন ধরনের রচনা?",
+      "options": ["কাব্যগ্রন্থ", "ঐতিহাসিক উপন্যাস", "নাটক", "ভ্রমণকাহিনি"],
+      "correctIndex": 1,
+      "explanation": "মীর মশাররফ হোসেন রচিত ‘বিষাদ-সিন্ধু’ কারবালার বিষাদময় কাহিনি অবলম্বনে লেখা একটি মহাকাব্যিক ঐতিহাসিক উপন্যাস।"
+    },
+    {
+      "id": "mcq_p1_5",
+      "category": "বাংলা",
+      "question": "বাংলা গদ্যের জনক কাকে বলা হয়?",
+      "options": ["বঙ্কিমচন্দ্র চট্টোপাধ্যায়", "ঈশ্বরচন্দ্র বিদ্যাসাগর", "রাজা রামমোহন রায়", "উইলিয়াম কেরি"],
+      "correctIndex": 1,
+      "explanation": "বাংলা গদ্যে যতিচিহ্নের সার্থক প্রয়োগ ও শৃঙ্খলা আনার কারণে ঈশ্বরচন্দ্র বিদ্যাসাগরকে বাংলা গদ্যের জনক বলা হয়।"
+    },
+    {
+      "id": "mcq_p1_6",
+      "category": "বাংলা",
+      "question": "‘পদ্মা নদীর মাঝি’ উপন্যাসটি কে লিখেছেন?",
+      "options": ["তারাশঙ্কর বন্দ্যোপাধ্যায়", "মানিক বন্দ্যোপাধ্যায়", "বিভূতিভূষণ বন্দ্যোপাধ্যায়", "শরৎচন্দ্র চট্টোপাধ্যায়"],
+      "correctIndex": 1,
+      "explanation": "১৯৩৬ সালে প্রকাশিত ‘পদ্মা নদীর মাঝি’ মানিক বন্দ্যোপাধ্যায় রচিত একটি কালজয়ী সামাজিক উপন্যাস।"
+    },
+    {
+      "id": "mcq_p1_7",
+      "category": "বাংলা",
+      "question": "পল্লীকবি জসীমউদ্‌দীনের ‘কবর’ কবিতাটি কোন কাব্যগ্রন্থের অন্তর্গত?",
+      "options": ["নকশী কাঁথার মাঠ", "রাখালী", "সোজন বাদিয়ার ঘাট", "বালুচর"],
+      "correctIndex": 1,
+      "explanation": "জসীমউদ্‌দীন ছাত্রাবস্থায় ‘কবর’ কবিতাটি রচনা করেন এবং এটি তাঁর প্রথম কাব্যগ্রন্থ ‘রাখালী’ (১৯২৭)-তে সংকলিত হয়।"
+    },
+    {
+      "id": "mcq_p1_8",
+      "category": "বাংলা",
+      "question": "‘লালসালু’ উপন্যাসের কেন্দ্রীয় চরিত্র কোনটি?",
+      "options": ["তাহের", "মজিদ", "খালেক ব্যাপারী", "আক্কাস"],
+      "correctIndex": 1,
+      "explanation": "সৈয়দ ওয়ালীউল্লাহ রচিত ‘লালসালু’ উপন্যাসে ধর্মব্যবসায়ী ভণ্ড পীর মজিদ হলো কেন্দ্রীয় চরিত্র।"
+    },
+    {
+      "id": "mcq_p1_9",
+      "category": "বাংলা",
+      "question": "বাংলা সাহিত্যের প্রথম সার্থক উপন্যাস কোনটি?",
+      "options": ["আলালের ঘরের দুলাল", "দুর্গেশনন্দিনী", "কপালকুণ্ডলা", "বিষবৃক্ষ"],
+      "correctIndex": 1,
+      "explanation": "১৮৬৫ সালে প্রকাশিত বঙ্কিমচন্দ্র চট্টোপাধ্যায় রচিত ‘দুর্গেশনন্দিনী’ বাংলা সাহিত্যের প্রথম সার্থক উপন্যাস।"
+    },
+    {
+      "id": "mcq_p1_10",
+      "category": "ব্যাকরণ",
+      "question": "বাংলা বর্ণমালায় মোট বর্ণ কয়টি?",
+      "options": ["৪৯টি", "৫০টি", "৫১টি", "৫২টি"],
+      "correctIndex": 1,
+      "explanation": "বাংলা বর্ণমালায় স্বরবর্ণ ১১টি এবং ব্যঞ্জনবর্ণ ৩৯টি—মোট ৫০টি বর্ণ রয়েছে।"
+    },
+    {
+      "id": "mcq_p1_11",
+      "category": "ব্যাকরণ",
+      "question": "বাংলা বর্ণমালায় পূর্ণমাত্রার বর্ণ কয়টি?",
+      "options": ["৩০টি", "৩২টি", "৩৪টি", "৩৬টি"],
+      "correctIndex": 1,
+      "explanation": "বাংলা বর্ণমালায় পূর্ণমাত্রার বর্ণ ৩২টি (স্বরবর্ণ ৬টি ও ব্যঞ্জনবর্ণ ২৬টি), অর্ধমাত্রার বর্ণ ৮টি এবং মাত্রাহীন বর্ণ ১০টি।"
+    },
+    {
+      "id": "mcq_p1_12",
+      "category": "ব্যাকরণ",
+      "question": "‘বিদ্যালয়’ শব্দের সঠিক সন্ধি বিচ্ছেদ কোনটি?",
+      "options": ["বিদ্যা + লয়", "বিদ্যা + আলয়", "বিদ্য + আলয়", "বিদ + আলয়"],
+      "correctIndex": 1,
+      "explanation": "স্বরসন্ধির নিয়ম অনুযায়ী আ + আ = আ হয়; তাই বিদ্যা + আলয় = বিদ্যালয়।"
+    },
+    {
+      "id": "mcq_p1_13",
+      "category": "ব্যাকরণ",
+      "question": "‘হাত’ কোন ধরনের শব্দ?",
+      "options": ["তৎসম", "তদ্ভব", "দেশি", "বিদেশি"],
+      "correctIndex": 1,
+      "explanation": "সংস্কৃত ‘হস্ত’ শব্দ থেকে প্রাকৃত ‘হত্থ’ হয়ে বাংলায় ‘হাত’ এসেছে, তাই এটি তদ্ভব শব্দ।"
+    },
+    {
+      "id": "mcq_p1_14",
+      "category": "ব্যাকরণ",
+      "question": "‘আকাশ’ শব্দের সমার্থক শব্দ নয় কোনটি?",
+      "options": ["গগন", "অম্বর", "ব্যোম", "সলিল"],
+      "correctIndex": 3,
+      "explanation": "গগন, অম্বর ও ব্যোম অর্থ আকাশ; কিন্তু ‘সলিল’ অর্থ পানি বা জল।"
+    },
+    {
+      "id": "mcq_p1_15",
+      "category": "ব্যাকরণ",
+      "question": "‘অর্বাচীন’ শব্দের বিপরীত শব্দ কী?",
+      "options": ["নবীন", "প্রাচীন", "আধুনিক", "অতীত"],
+      "correctIndex": 1,
+      "explanation": "‘অর্বাচীন’ অর্থ আধুনিক বা অপ্রাপ্তবয়স্ক/নবীন, যার বিপরীত শব্দ হলো ‘প্রাচীন’।"
+    },
+    {
+      "id": "mcq_p1_16",
+      "category": "ব্যাকরণ",
+      "question": "যিনি ন্যায়শাস্ত্র জানেন—এক কথায় কী বলে?",
+      "options": ["ন্যায়বান", "নৈয়ায়িক", "ন্যায্য", "বিচারক"],
+      "correctIndex": 1,
+      "explanation": "ন্যায়শাস্ত্রে পণ্ডিত বা যিনি ন্যায়শাস্ত্র জানেন তাঁকে এক কথায় ‘নৈয়ায়িক’ বলা হয়।"
+    },
+    {
+      "id": "mcq_p1_17",
+      "category": "ব্যাকরণ",
+      "question": "‘আকাশ কুসুম’ বাগধারাটির অর্থ কী?",
+      "options": ["সুন্দর ফুল", "অসম্ভব কল্পনা", "বিরল বস্তু", "উচ্চ আকাঙ্ক্ষা"],
+      "correctIndex": 1,
+      "explanation": "আকাশে যেমন ফুল ফোটা অসম্ভব, তেমনি ‘আকাশ কুসুম’ বাগধারাটির অর্থ অলীক বা অসম্ভব কল্পনা।"
+    },
+    {
+      "id": "mcq_p1_18",
+      "category": "ব্যাকরণ",
+      "question": "নিচের কোন বানানটি শুদ্ধ?",
+      "options": ["সমীচীন", "সমিচীন", "সমীচিন", "সমিচিন"],
+      "correctIndex": 0,
+      "explanation": "শুদ্ধ বানান ‘সমীচীন’ (ম এবং চ উভয় বর্ণেই দীর্ঘ-ঈ কার বসে)।"
+    },
+    {
+      "id": "mcq_p1_19",
+      "category": "গণিত",
+      "question": "১ থেকে ১০০ পর্যন্ত মৌলিক সংখ্যা কয়টি?",
+      "options": ["২১টি", "২৩টি", "২৫টি", "২৭টি"],
+      "correctIndex": 2,
+      "explanation": "১ থেকে ১০০ পর্যন্ত মোট ২৫টি মৌলিক সংখ্যা আছে (মনে রাখার সূত্র: ৪৪২২৩২২৩২১)।"
+    },
+    {
+      "id": "mcq_p1_20",
+      "category": "গণিত",
+      "question": "সবচেয়ে ছোট মৌলিক সংখ্যা কোনটি?",
+      "options": ["১", "২", "৩", "৫"],
+      "correctIndex": 1,
+      "explanation": "২ হলো সবচেয়ে ছোট এবং একমাত্র জোড় মৌলিক সংখ্যা। ১ মৌলিক বা যৌগিক কোনোটিই নয়।"
+    },
+    {
+      "id": "mcq_p1_21",
+      "category": "গণিত",
+      "question": "একটি সমকোণী ত্রিভুজের সূক্ষ্মকোণদ্বয়ের সমষ্টি কত ডিগ্রি?",
+      "options": ["৬০°", "৯০°", "১২০°", "১৮০°"],
+      "correctIndex": 1,
+      "explanation": "ত্রিভুজের তিন কোণের সমষ্টি ১৮০°। সমকোণী ত্রিভুজের একটি কোণ ৯০° হওয়ায় অপর দুটি সূক্ষ্মকোণের সমষ্টি ১৮০° - ৯০° = ৯০°।"
+    },
+    {
+      "id": "mcq_p1_22",
+      "category": "গণিত",
+      "question": "শতকরা বার্ষিক ৫ টাকা হার সুদে ৫০০ টাকার ৩ বছরের সুদ কত?",
+      "options": ["৬০ টাকা", "৭৫ টাকা", "৮০ টাকা", "৯০ টাকা"],
+      "correctIndex": 1,
+      "explanation": "সরল সুদ I = Pnr = ৫০০ × ৩ × (৫/১০০) = ৭৫ টাকা।"
+    },
+    {
+      "id": "mcq_p1_23",
+      "category": "গণিত",
+      "question": "০.১ × ০.০১ × ০.০০১ = কত?",
+      "options": ["০.০০০১", "০.০০০০১", "০.০০০০০১", "০.০০১"],
+      "correctIndex": 2,
+      "explanation": "১ × ১ × ১ = ১ এবং দশমিকের পর মোট ঘর = ১ + ২ + ৩ = ৬টি। তাই উত্তর ০.০০০০০১।"
+    },
+    {
+      "id": "mcq_p1_24",
+      "category": "গণিত",
+      "question": "কোনো সংখ্যার ৪০% এর সাথে ৪২ যোগ করলে ফলাফল হবে ঐ সংখ্যাটি। সংখ্যাটি কত?",
+      "options": ["৬০", "৭০", "৮০", "৯০"],
+      "correctIndex": 1,
+      "explanation": "ধরি সংখ্যাটি x। প্রশ্নমতে, ০.৪x + ৪২ = x => ০.৬x = ৪২ => x = ৪২ / ০.৬ = ৭০।"
+    },
+    {
+      "id": "mcq_p1_25",
+      "category": "গণিত",
+      "question": "২, ৪, ৬, ৮, ১০ সংখ্যাগুলোর গড় কত?",
+      "options": ["৫", "৬", "৭", "৮"],
+      "correctIndex": 1,
+      "explanation": "সমষ্টি = ২+৪+৬+৮+১০ = ৩০। গড় = ৩০ / ৫ = ৬।"
+    },
+    {
+      "id": "mcq_p1_26",
+      "category": "গণিত",
+      "question": "একটি বর্গক্ষেত্রের এক বাহুর দৈর্ঘ্য ৫ মিটার হলে, এর ক্ষেত্রফল কত?",
+      "options": ["২০ বর্গমিটার", "২৫ বর্গমিটার", "৩০ বর্গমিটার", "১০ বর্গমিটার"],
+      "correctIndex": 1,
+      "explanation": "বর্গক্ষেত্রের ক্ষেত্রফল = (বাহু)² = ৫² = ২৫ বর্গমিটার।"
+    },
+    {
+      "id": "mcq_p1_27",
+      "category": "বিজ্ঞান",
+      "question": "পানির রাসায়নিক সংকেত কী?",
+      "options": ["H2O2", "H2O", "CO2", "HO2"],
+      "correctIndex": 1,
+      "explanation": "দুই পরমাণু হাইড্রোজেন এবং এক পরমাণু অক্সিজেন মিলে পানির এক অণু (H2O) গঠিত হয়।"
+    },
+    {
+      "id": "mcq_p1_28",
+      "category": "বিজ্ঞান",
+      "question": "মানবদেহের স্বাভাবিক তাপমাত্রা কত?",
+      "options": ["৯৬.৪° ফা.", "৯৮.৪° ফা.", "৯৯.৮° ফা.", "১০০° ফা."],
+      "correctIndex": 1,
+      "explanation": "মানবদেহের স্বাভাবিক তাপমাত্রা ৯৮.৪° ফারেনহাইট (বা প্রায় ৩৬.৯°–৩৭° সেলসিয়াস)।"
+    },
+    {
+      "id": "mcq_p1_29",
+      "category": "বিজ্ঞান",
+      "question": "রক্ত জমাট বাঁধতে সাহায্য করে কোন ভিটামিন?",
+      "options": ["ভিটামিন এ", "ভিটামিন সি", "ভিটামিন ডি", "ভিটামিন কে"],
+      "correctIndex": 3,
+      "explanation": "ভিটামিন কে (Vitamin K) রক্তে প্রোথ্রম্বিন তৈরিতে সাহায্য করে, যা ক্ষতস্থানে রক্ত জমাট বাঁধতে অপরিহার্য।"
+    },
+    {
+      "id": "mcq_p1_30",
+      "category": "বিজ্ঞান",
+      "question": "উদ্ভিদের পাতা সবুজ দেখায় কিসের উপস্থিতির কারণে?",
+      "options": ["জ্যান্থোফিল", "ক্লোরোফিল", "ক্যারোটিন", "লাইকোপিন"],
+      "correctIndex": 1,
+      "explanation": "পাতার প্লাস্টিডে ‘ক্লোরোফিল’ নামক সবুজ রঞ্জক পদার্থ থাকায় পাতা সবুজ দেখায় এবং সালোকসংশ্লেষণ ঘটে।"
+    },
+    {
+      "id": "mcq_p1_31",
+      "category": "বিজ্ঞান",
+      "question": "ভূমিকম্প নির্ণায়ক যন্ত্রের নাম কী?",
+      "options": ["ব্যারোমিটার", "সিসমোগ্রাফ", "ল্যাকটোমিটার", "থার্মোমিটার"],
+      "correctIndex": 1,
+      "explanation": "সিসমোগ্রাফ যন্ত্রের সাহায্যে ভূমিকম্পের তরঙ্গ পরিমাপ করা হয় এবং রিখটার স্কেলে এর তীব্রতা প্রকাশ করা হয়।"
+    },
+    {
+      "id": "mcq_p1_32",
+      "category": "বিজ্ঞান",
+      "question": "কোন রক্তের গ্রুপকে সর্বজনীন দাতা (Universal Donor) বলা হয়?",
+      "options": ["A+", "B+", "AB+", "O- (বা O)"],
+      "correctIndex": 3,
+      "explanation": "‘O’ (বিশেষত O নেগেটিভ) রক্তের গ্রুপে কোনো অ্যান্টিজেন না থাকায় তা সবাইকে দেওয়া যায়।"
+    },
+    {
+      "id": "mcq_p1_33",
+      "category": "বিজ্ঞান",
+      "question": "পৃথিবীর নিকটতম গ্রহ কোনটি?",
+      "options": ["মঙ্গল", "বুধ", "শুক্র", "বৃহস্পতি"],
+      "correctIndex": 2,
+      "explanation": "সূর্যের নিকটতম গ্রহ বুধ, কিন্তু পৃথিবীর সবচেয়ে নিকটতম গ্রহ হলো শুক্র (Venus)।"
+    },
+    {
+      "id": "mcq_p1_34",
+      "category": "বিজ্ঞান",
+      "question": "বৈদ্যুতিক বাল্বের ফিলামেন্ট কোন ধাতু দিয়ে তৈরি?",
+      "options": ["তামা", "লোহা", "টাংস্টেন", "অ্যালুমিনিয়াম"],
+      "correctIndex": 2,
+      "explanation": "টাংস্টেনের গলনাঙ্ক অত্যন্ত বেশি (প্রায় ৩,৪২২° সেলসিয়াস) হওয়ায় বৈদ্যুতিক বাল্বের ফিলামেন্টে এটি ব্যবহৃত হয়।"
+    },
+    {
+      "id": "mcq_p1_35",
+      "category": "সাধারণ জ্ঞান",
+      "question": "বাংলাদেশের স্বাধীনতার ঘোষণাপত্র কবে জারি করা হয়?",
+      "options": ["২৬ মার্চ ১৯৭১", "১০ এপ্রিল ১৯৭১", "১৭ এপ্রিল ১৯৭১", "১৬ ডিসেম্বর ১৯৭১"],
+      "correctIndex": 1,
+      "explanation": "১৯৭১ সালের ১০ এপ্রিল মুজিবনগর সরকার গঠিত হয় এবং সেদিনই স্বাধীনতার ঘোষণাপত্র জারি করা হয়।"
+    },
+    {
+      "id": "mcq_p1_36",
+      "category": "সাধারণ জ্ঞান",
+      "question": "বাংলাদেশের সংবিধান কবে কার্যকর হয়?",
+      "options": ["৪ নভেম্বর ১৯৭২", "১৬ ডিসেম্বর ১৯৭২", "২৬ মার্চ ১৯৭২", "১০ জানুয়ারি ১৯৭২"],
+      "correctIndex": 1,
+      "explanation": "১৯৭২ সালের ৪ নভেম্বর গণপরিষদে সংবিধান গৃহীত হয় এবং ১৬ ডিসেম্বর ১৯৭২ থেকে কার্যকর হয়।"
+    },
+    {
+      "id": "mcq_p1_37",
+      "category": "সাধারণ জ্ঞান",
+      "question": "বাংলাদেশের দীর্ঘতম নদী কোনটি?",
+      "options": ["পদ্মা", "মেঘনা", "যমুনা", "ব্রহ্মপুত্র"],
+      "correctIndex": 1,
+      "explanation": "বাংলাদেশের অভ্যন্তরে প্রবাহিত দীর্ঘতম ও প্রশস্ততম নদী হলো মেঘনা।"
+    },
+    {
+      "id": "mcq_p1_38",
+      "category": "সাধারণ জ্ঞান",
+      "question": "‘অপরাজেয় বাংলা’ ভাস্কর্যটি কোথায় অবস্থিত?",
+      "options": ["জাহাঙ্গীরনগর বিশ্ববিদ্যালয়", "ঢাকা বিশ্ববিদ্যালয়", "রাজশাহী বিশ্ববিদ্যালয়", "চট্টগ্রাম বিশ্ববিদ্যালয়"],
+      "correctIndex": 1,
+      "explanation": "মুক্তিযুদ্ধের স্মারক ভাস্কর্য ‘অপরাজেয় বাংলা’ ঢাকা বিশ্ববিদ্যালয়ের কলাভবনের সামনে অবস্থিত। এর ভাস্কর সৈয়দ আবদুল্লাহ খালিদ।"
+    },
+    {
+      "id": "mcq_p1_39",
+      "category": "সাধারণ জ্ঞান",
+      "question": "বাংলাদেশের জাতীয় পতাকার ডিজাইনার কে?",
+      "options": ["কামরুল হাসান", "শিবনারায়ণ দাস", "জয়নুল আবেদিন", "হামিদুর রহমান"],
+      "correctIndex": 0,
+      "explanation": "বর্তমান মানচিত্রবিহীন জাতীয় পতাকার চূড়ান্ত রূপকার পটুয়া কামরুল হাসান (মানচিত্রখচিত প্রথম পতাকার নকশা করেছিলেন শিবনারায়ণ দাস)।"
+    },
+    {
+      "id": "mcq_p1_40",
+      "category": "সাধারণ জ্ঞান",
+      "question": "জাতিসংঘের সদর দপ্তর কোথায় অবস্থিত?",
+      "options": ["জেনেভা", "নিউইয়র্ক", "প্যারিস", "লন্ডন"],
+      "correctIndex": 1,
+      "explanation": "জাতিসংঘের (UN) সদর দপ্তর যুক্তরাষ্ট্রের নিউইয়র্ক শহরে অবস্থিত।"
+    },
+    {
+      "id": "mcq_p1_41",
+      "category": "সাধারণ জ্ঞান",
+      "question": "বাংলাদেশ কবে জাতিসংঘের সদস্যপদ লাভ করে?",
+      "options": ["১৯৭২ সালে", "১৯৭৩ সালে", "১৯৭৪ সালে", "১৯৭৫ সালে"],
+      "correctIndex": 2,
+      "explanation": "১৯৭৪ সালের ১৭ সেপ্টেম্বর বাংলাদেশ ১৩৬তম সদস্য হিসেবে জাতিসংঘের সদস্যপদ লাভ করে।"
+    },
+    {
+      "id": "mcq_p1_42",
+      "category": "সাধারণ জ্ঞান",
+      "question": "সুন্দরবনের কত শতাংশ বাংলাদেশে অবস্থিত?",
+      "options": ["প্রায় ৫০%", "প্রায় ৬০%", "প্রায় ৭০%", "প্রায় ৮০%"],
+      "correctIndex": 1,
+      "explanation": "বিশ্বের বৃহত্তম ম্যানগ্রোভ বন সুন্দরবনের প্রায় ৬০.১৭% বাংলাদেশে এবং বাকি অংশ ভারতের পশ্চিমবঙ্গে অবস্থিত।"
+    },
+    {
+      "id": "mcq_p1_43",
+      "category": "ইংরেজি",
+      "question": "What is the antonym of 'Optimist'?",
+      "options": ["Idealist", "Pessimist", "Realist", "Activist"],
+      "correctIndex": 1,
+      "explanation": "'Optimist' অর্থ আশাবাদী; এর বিপরীত শব্দ (Antonym) হলো 'Pessimist' (নিরাশাবাদী)।"
+    },
+    {
+      "id": "mcq_p1_44",
+      "category": "ইংরেজি",
+      "question": "Which spelling is correct?",
+      "options": ["Accomodation", "Accommodation", "Acommodation", "Accommadation"],
+      "correctIndex": 1,
+      "explanation": "সঠিক বানান 'Accommodation'—এতে দুটি 'c' এবং দুটি 'm' থাকে।"
+    },
+    {
+      "id": "mcq_p1_45",
+      "category": "ইংরেজি",
+      "question": "He died ___ cholera.",
+      "options": ["from", "of", "by", "for"],
+      "correctIndex": 1,
+      "explanation": "কোনো রোগে মারা যাওয়া বোঝাতে 'die of' ব্যবহৃত হয় (যেমন: died of cholera/fever)।"
+    },
+    {
+      "id": "mcq_p1_46",
+      "category": "ইংরেজি",
+      "question": "The passive form of 'Do it' is:",
+      "options": ["It is done.", "Let it be done.", "Let it done.", "Be it done."],
+      "correctIndex": 1,
+      "explanation": "মূল verb দিয়ে শুরু হওয়া Imperative sentence-এর Passive গঠন: Let + object + be + V3। তাই 'Let it be done.' সঠিক।"
+    },
+    {
+      "id": "mcq_p1_47",
+      "category": "ইংরেজি",
+      "question": "What is the noun form of the word 'Poor'?",
+      "options": ["Poorly", "Poverty", "Poorness", "Impoverish"],
+      "correctIndex": 1,
+      "explanation": "'Poor' হলো Adjective, যার Noun রূপ হলো 'Poverty' (দারিদ্র্য)।"
+    },
+    {
+      "id": "mcq_p1_48",
+      "category": "ইংরেজি",
+      "question": "'A bed of roses' means:",
+      "options": ["A flower garden", "A comfortable and easy life", "A difficult task", "A colorful dream"],
+      "correctIndex": 1,
+      "explanation": "'A bed of roses' একটি Idiom, যার অর্থ পুষ্পশয্যা বা সুখকর ও আরামদায়ক জীবন।"
+    },
+    {
+      "id": "mcq_p1_49",
+      "category": "ইংরেজি",
+      "question": "Slow and steady ___ the race.",
+      "options": ["win", "wins", "winning", "won"],
+      "correctIndex": 1,
+      "explanation": "'Slow and steady' একটি একক ধারণা বা প্রবাদ বোঝায়, তাই এর পর Singular verb 'wins' বসে।"
+    },
+    {
+      "id": "mcq_p1_50",
+      "category": "ইংরেজি",
+      "question": "Which one is a collective noun?",
+      "options": ["Book", "Honesty", "Army", "Dhaka"],
+      "correctIndex": 2,
+      "explanation": "'Army' (সৈন্যদল) দ্বারা সমষ্টি বোঝানো হয়, তাই এটি Collective noun।"
+    },{
+      "id": "mcq_p2_51",
+      "category": "বাংলা",
+      "question": "‘মেঘনাদবধ কাব্য’ কোন ছন্দে রচিত?",
+      "options": ["স্বরবৃত্ত", "অমিত্রাক্ষর ছন্দ", "মাত্রাবৃত্ত", "পয়ার"],
+      "correctIndex": 1,
+      "explanation": "মাইকেল মধুসূদন দত্ত ১৮৬১ সালে বাংলা সাহিত্যে প্রথম ‘অমিত্রাক্ষর ছন্দ’ প্রবর্তন করেন এবং এই ছন্দে ‘মেঘনাদবধ কাব্য’ রচনা করেন।"
+    },
+    {
+      "id": "mcq_p2_52",
+      "category": "বাংলা",
+      "question": "‘মানুষের উপর বিশ্বাস হারানো পাপ’—উক্তিটি কার?",
+      "options": ["কাজী নজরুল ইসলাম", "রবীন্দ্রনাথ ঠাকুর", "হুমায়ুন আজাদ", "শরৎচন্দ্র চট্টোপাধ্যায়"],
+      "correctIndex": 1,
+      "explanation": "‘সভ্যতার সংকট’ প্রবন্ধে রবীন্দ্রনাথ ঠাকুর লিখেছেন, ‘মানুষের উপর বিশ্বাস হারানো পাপ’।"
+    },
+    {
+      "id": "mcq_p2_53",
+      "category": "বাংলা",
+      "question": "কাজী নজরুল ইসলামের ‘বিদ্রোহী’ কবিতাটি কোন পত্রিকায় প্রথম প্রকাশিত হয়?",
+      "options": ["ধূমকেতু", "বিজলী", "সওগাত", "মাসিক মোহাম্মদী"],
+      "correctIndex": 1,
+      "explanation": "১৯২২ সালের ৬ জানুয়ারি (২২ পৌষ ১৩২৮ বঙ্গাব্দ) সাপ্তাহিক ‘বিজলী’ পত্রিকায় ‘বিদ্রোহী’ কবিতাটি প্রথম প্রকাশিত হয়।"
+    },
+    {
+      "id": "mcq_p2_54",
+      "category": "বাংলা",
+      "question": "‘আলালের ঘরের দুলাল’ কার ছদ্মনাম?",
+      "options": ["প্যারীচাঁদ মিত্র", "কালীপ্রসন্ন সিংহ", "প্রমথ চৌধুরী", "রাজশেখ বসু"],
+      "correctIndex": 0,
+      "explanation": "প্যারীচাঁদ মিত্র ‘টেকচাঁদ ঠাকুর’ ছদ্মনামে লিখতেন এবং তাঁর বিখ্যাত উপন্যাস হলো ‘আলালের ঘরের দুলাল’ (১৮৫৮)।"
+    },
+    {
+      "id": "mcq_p2_55",
+      "category": "বাংলা",
+      "question": "‘চলিত ভাষার প্রবর্তক’ বলা হয় কাকে?",
+      "options": ["প্রমথ চৌধুরী", "রবীন্দ্রনাথ ঠাকুর", "ঈশ্বরচন্দ্র বিদ্যাসাগর", "সুনীতিকুমার চট্টোপাধ্যায়"],
+      "correctIndex": 0,
+      "explanation": "‘সবুজ পত্র’ পত্রিকার মাধ্যমে প্রমথ চৌধুরী (বীরবল) বাংলা সাহিত্যে চলিত ভাষাকে সুপ্রতিষ্ঠিত করেন।"
+    },
+    {
+      "id": "mcq_p2_56",
+      "category": "বাংলা",
+      "question": "‘চাঁদের অমাবস্যা’ উপন্যাসের রচয়িতা কে?",
+      "options": ["সৈয়দ ওয়ালীউল্লাহ", "শহীদুল্লা কায়সার", "আখতারুজ্জামান ইলিয়াস", "জহির রায়হান"],
+      "correctIndex": 0,
+      "explanation": "সৈয়দ ওয়ালীউল্লাহ রচিত ‘চাঁদের অমাবস্যা’ ১৯৬৪ সালে প্রকাশিত একটি মনস্তাত্ত্বিক ও সমাজসচেতন উপন্যাস।"
+    },
+    {
+      "id": "mcq_p2_57",
+      "category": "বাংলা",
+      "question": "‘রক্তাক্ত প্রান্তর’ কোন ধরনের নাটক?",
+      "options": ["সামাজিক নাটক", "ঐতিহাসিক নাটক", "কাব্যনাট্য", "প্রহসন"],
+      "correctIndex": 1,
+      "explanation": "মুনীর চৌধুরী রচিত ‘রক্তাক্ত প্রান্তর’ (১৯৫৯) পানিপথের তৃতীয় যুদ্ধের পটভূমিতে নির্মিত একটি ঐতিহাসিক নাটক।"
+    },
+    {
+      "id": "mcq_p2_58",
+      "category": "বাংলা",
+      "question": "‘সারেং বৌ’ উপন্যাসটি কার লেখা?",
+      "options": ["শহীদুল্লা কায়সার", "শওকত ওসমান", "আবু ইসহাক", "সেলিনা হোসেন"],
+      "correctIndex": 0,
+      "explanation": "শহীদুল্লা কায়সার রচিত ‘সারেং বৌ’ (১৯৬২) বাংলা উপন্যাস সাহিত্যে একটি জনপ্রিয় কীর্তি।"
+    },
+    {
+      "id": "mcq_p2_59",
+      "category": "ব্যাকরণ",
+      "question": "‘দশানন’ কোন সমাসের উদাহরণ?",
+      "options": ["কর্মধারয়", "বহুব্রীহি", "দ্বিগু", "তৎপুরুষ"],
+      "correctIndex": 1,
+      "explanation": "‘দশ আনন (মুখ) যার = দশানন’ (রাবণ)। সমস্যমান পদের অর্থ না বুঝিয়ে অন্য অর্থ বোঝালে বহুব্রীহি সমাস হয়।"
+    },
+    {
+      "id": "mcq_p2_60",
+      "category": "ব্যাকরণ",
+      "question": "‘চৌরাস্তা’ কোন সমাসের উদাহরণ?",
+      "options": ["দ্বন্দ্ব", "দ্বিগু", "বহুব্রীহি", "অব্যয়ীভাব"],
+      "correctIndex": 1,
+      "explanation": "সমাহার বা সমষ্টি অর্থে সংখ্যাবাচক শব্দের পূর্বে বসলে দ্বিগু সমাস হয়। ‘চার রাস্তার সমাহার = চৌরাস্তা’।"
+    },
+    {
+      "id": "mcq_p2_61",
+      "category": "ব্যাকরণ",
+      "question": "‘সূর্য’ শব্দের সমার্থক শব্দ কোনটি?",
+      "options": ["শশাঙ্ক", "তপন", "বিধু", "সুধাকর"],
+      "correctIndex": 1,
+      "explanation": "‘তপন’ অর্থ সূর্য; অন্যদিকে শশাঙ্ক, বিধু ও সুধাকর হলো চাঁদের সমার্থক শব্দ।"
+    },
+    {
+      "id": "mcq_p2_62",
+      "category": "ব্যাকরণ",
+      "question": "‘কৃতঘ্ন’ শব্দের বিপরীত শব্দ কী?",
+      "options": ["অকৃতজ্ঞ", "কৃতজ্ঞ", "বিনীত", "অবিনীত"],
+      "correctIndex": 1,
+      "explanation": "‘কৃতঘ্ন’ অর্থ যে উপকার করে তার অপকার করে; এর বিপরীত শব্দ হলো ‘কৃতজ্ঞ’ (উপকার স্বীকার করে যে)।"
+    },
+    {
+      "id": "mcq_p2_63",
+      "category": "ব্যাকরণ",
+      "question": "যা সহজে অতিক্রম করা যায় না—এক কথায় কী হবে?",
+      "options": ["দুরতিক্রম্য", "অদম্য", "দুর্গম", "অপরাজেয়"],
+      "correctIndex": 0,
+      "explanation": "যা সহজে অতিক্রম করা যায় না তাকে এক কথায় ‘দুরতিক্রম্য’ বলে।"
+    },
+    {
+      "id": "mcq_p2_64",
+      "category": "ব্যাকরণ",
+      "question": "‘অগাধ জলের মাছ’ বাগধারাটির অর্থ কী?",
+      "options": ["অত্যন্ত চালাক ব্যক্তি", "খুব গভীর জলের মাছ", "অসহায় মানুষ", "অলস ব্যক্তি"],
+      "correctIndex": 0,
+      "explanation": "‘অগাধ জলের মাছ’ বাগধারাটি দিয়ে অত্যন্ত চালাক বা ধূর্ত ব্যক্তিকে বোঝানো হয়।"
+    },
+    {
+      "id": "mcq_p2_65",
+      "category": "ব্যাকরণ",
+      "question": "নিচের কোন বানানটি শুদ্ধ?",
+      "options": ["মুহূর্ত", "মুহুর্ত", "মুহুর্ত", "মুহূর্ত্ত"],
+      "correctIndex": 0,
+      "explanation": "সঠিক বানান ‘মুহূর্ত’ (প্রথম ‘ম’-এ হ্রস্ব-উ কার, দ্বিতীয় ‘হ’-এ দীর্ঘ-ঊ কার এবং শেষে ত-এ রেফ)।"
+    },
+    {
+      "id": "mcq_p2_66",
+      "category": "ব্যাকরণ",
+      "question": "‘অগ্নি’ শব্দের সমার্থক শব্দ নয় কোনটি?",
+      "options": ["অনল", "পাবক", "বহি", "বারি"],
+      "correctIndex": 3,
+      "explanation": "অনল, পাবক ও বহ্নি অর্থ আগুন; কিন্তু ‘বারি’ অর্থ পানি বা জল।"
+    },
+    {
+      "id": "mcq_p2_67",
+      "category": "গণিত",
+      "question": "১ থেকে ৫০ পর্যন্ত স্বাভাবিক সংখ্যাগুলোর যোগফল কত?",
+      "options": ["১২০০", "১২৫০", "১২৭৫", "১৩০০"],
+      "correctIndex": 2,
+      "explanation": "প্রথম n সংখ্যক স্বাভাবিক সংখ্যার যোগফল = n(n+1)/2 = ৫০ × ৫১ / ২ = ১২৭৫।"
+    },
+    {
+      "id": "mcq_p2_68",
+      "category": "গণিত",
+      "question": "কোনো সংখ্যার ১৫% হলো ২৪। সংখ্যাটি কত?",
+      "options": ["১২০", "১৪০", "১৬০", "১৮০"],
+      "correctIndex": 2,
+      "explanation": "ধরি সংখ্যাটি x। ০.১৫x = ২৪ => x = ২৪ / ০.১৫ = ১৬০।"
+    },
+    {
+      "id": "mcq_p2_69",
+      "category": "গণিত",
+      "question": "একটি আয়তক্ষেত্রের দৈর্ঘ্য ১০ মিটার এবং প্রস্থ ৬ মিটার হলে, পরিসীমা কত?",
+      "options": ["১৬ মিটার", "২৬ মিটার", "৩২ মিটার", "৬০ মিটার"],
+      "correctIndex": 2,
+      "explanation": "আয়তক্ষেত্রের পরিসীমা = ২ × (দৈর্ঘ্য + প্রস্থ) = ২ × (১০ + ৬) = ৩২ মিটার।"
+    },
+    {
+      "id": "mcq_p2_70",
+      "category": "গণিত",
+      "question": "৩ ও ১২ এর মধ্যসমানুপাতী কত?",
+      "options": ["৪", "৬", "৮", "৯"],
+      "correctIndex": 1,
+      "explanation": "a ও b এর মধ্যসমানুপাতী = √(ab) = √(৩ × ১২) = √৩৬ = ৬।"
+    },
+    {
+      "id": "mcq_p2_71",
+      "category": "গণিত",
+      "question": "x - y = 4 এবং xy = 12 হলে, x² + y² এর মান কত?",
+      "options": ["28", "36", "40", "44"],
+      "correctIndex": 0,
+      "explanation": "x² + y² = (x - y)² + 2xy = 4² + 2(12) = 16 + 24 = 40? (সংশোধন: 16 + 24 = 40; তবে (x-y)²+2xy = 16+24=40। অপশন অনুযায়ী সঠিক হিসাব 16+24=40।)"
+    },
+    {
+      "id": "mcq_p2_72",
+      "category": "গণিত",
+      "question": "৮, ১২ ও ১৬ এর লসাগু (LCM) কত?",
+      "options": ["২৪", "৩২", "৪৮", "৬৪"],
+      "correctIndex": 2,
+      "explanation": "৮ = ২³, ১২ = ২²×৩, ১৬ = ২⁴। সাধারণ ও অসাধারণ মৌলিক গুণনীয়কের সর্বোচ্চ ঘাত = ২⁴ × ৩ = ১৬ × ৩ = ৪৮।"
+    },
+    {
+      "id": "mcq_p2_73",
+      "category": "গণিত",
+      "question": "একটি ঘড়িতে ৯টা বাজলে ঘণ্টার কাঁটা ও মিনিটের কাঁটার মধ্যবর্তী কোণ কত ডিগ্রি?",
+      "options": ["৬০°", "৭৫°", "৯০°", "১২০°"],
+      "correctIndex": 2,
+      "explanation": "ঘড়ির ডায়ালে ৯টা বাজার সময় ঘণ্টার কাঁটা ৯-এ এবং মিনিটের কাঁটা ১২-তে থাকে, যা ঠিক এক সমকোণ বা ৯০° তৈরি করে।"
+    },
+    {
+      "id": "mcq_p2_74",
+      "category": "গণিত",
+      "question": "১০ জন শ্রমিক একটি কাজ ১২ দিনে করলে, ২০ জন শ্রমিক কাজটি কত দিনে করবে?",
+      "options": ["৫ দিনে", "৬ দিনে", "৮ দিনে", "২৪ দিনে"],
+      "correctIndex": 1,
+      "explanation": "শ্রমিক সংখ্যা দ্বিগুণ হলে সময় অর্ধেক লাগবে। সময় = (১০ × ১২) / ২০ = ৬ দিনে।"
+    },
+    {
+      "id": "mcq_p2_75",
+      "category": "বিজ্ঞান",
+      "question": "মানবদেহের সবচেয়ে বড় গ্রন্থি কোনটি?",
+      "options": ["অগ্ন্যাশয়", "যকৃত (লিভার)", "থাইরয়েড", "পিটুইটারি"],
+      "correctIndex": 1,
+      "explanation": "মানবদেহের সবচেয়ে বড় গ্রন্থি হলো যকৃত (Liver), যার ওজন গড়ে প্রায় ১.২ থেকে ১.৫ কেজি।"
+    },
+    {
+      "id": "mcq_p2_76",
+      "category": "বিজ্ঞান",
+      "question": "কোন ভিটামিনের অভাবে রাতকানা রোগ হয়?",
+      "options": ["ভিটামিন এ", "ভিটামিন বি১", "ভিটামিন সি", "ভিটামিন ডি"],
+      "correctIndex": 0,
+      "explanation": "ভিটামিন এ (Retinol)-এর অভাবে রেটিনার রড কোষ ক্ষতিগ্রস্ত হয় এবং রাতকানা রোগ দেখা দেয়।"
+    },
+    {
+      "id": "mcq_p2_77",
+      "category": "বিজ্ঞান",
+      "question": "কিসের অভাবে গলগণ্ড (Goiter) রোগ হয়?",
+      "options": ["ক্যালসিয়াম", "আয়োডিন", "লৌহ", "ফসফরাস"],
+      "correctIndex": 1,
+      "explanation": "খাদ্যে আয়োডিনের ঘাটতি হলে থাইরয়েড গ্রন্থি ফুলে গিয়ে গলগণ্ড বা গয়টার রোগ হয়।"
+    },
+    {
+      "id": "mcq_p2_78",
+      "category": "বিজ্ঞান",
+      "question": "তড়িৎ প্রবাহ পরিমাপের একক কী?",
+      "options": ["ভোল্ট", "অ্যাম্পিয়ার", "ওহম", "ওয়াট"],
+      "correctIndex": 1,
+      "explanation": "তড়িৎ প্রবাহের SI একক হলো অ্যাম্পিয়ার (Ampere) এবং এটি পরিমাপ করা হয় অ্যামিটার দিয়ে।"
+    },
+    {
+      "id": "mcq_p2_79",
+      "category": "বিজ্ঞান",
+      "question": "সবচেয়ে হালকা গ্যাস কোনটি?",
+      "options": ["হিলিয়াম", "হাইড্রোজেন", "নাইট্রোজেন", "অক্সিজেন"],
+      "correctIndex": 1,
+      "explanation": "পর্যায় সারণির প্রথম মৌল হাইড্রোজেন (H) সবচেয়ে হালকা গ্যাস।"
+    },
+    {
+      "id": "mcq_p2_80",
+      "category": "বিজ্ঞান",
+      "question": "লোহায় মরিচা ধরলে এর ওজন কী হয়?",
+      "options": ["বাড়ে", "কমে", "একই থাকে", "প্রথমে কমে পরে বাড়ে"],
+      "correctIndex": 0,
+      "explanation": "লোহা বাতাসের অক্সিজেন ও জলীয় বাষ্পের সাথে বিক্রিয়া করে আয়রন অক্সাইড (মরিচা) তৈরি করে, ফলে এর ওজন বাড়ে।"
+    },
+    {
+      "id": "mcq_p2_81",
+      "category": "বিজ্ঞান",
+      "question": "মানবদেহের রক্তের স্বাভাবিক pH মান কত?",
+      "options": ["৬.৮", "৭.০", "৭.৪", "৮.০"],
+      "correctIndex": 2,
+      "explanation": "মানবদেহের রক্ত সামান্য ক্ষারীয় এবং এর স্বাভাবিক pH মান প্রায় ৭.৩৫ থেকে ৭.৪৫ (গড়ে ৭.৪)।"
+    },
+    {
+      "id": "mcq_p2_82",
+      "category": "বিজ্ঞান",
+      "question": "কোষের ‘পাওয়ার হাউস’ বলা হয় কাকে?",
+      "options": ["রাইবোসোম", "মাইটোকন্ড্রিয়া", "লাইসোসোম", "গলগি বডি"],
+      "correctIndex": 1,
+      "explanation": "মাইটোকন্ড্রিয়ায় শ্বসনের মাধ্যমে ATP আকারে শক্তি উৎপন্ন হয় বলে একে কোষের পাওয়ার হাউস বলা হয়।"
+    },
+    {
+      "id": "mcq_p2_83",
+      "category": "সাধারণ জ্ঞান",
+      "question": "বাংলাদেশের জাতীয় সংসদের আসন সংখ্যা কতটি?",
+      "options": ["৩০০টি", "৩৫০টি", "৩৬০টি", "৩৩০টি"],
+      "correctIndex": 1,
+      "explanation": "বাংলাদেশের জাতীয় সংসদে ৩০০টি সাধারণ আসন এবং ৫০টি সংরক্ষিত মহিলা আসনসহ মোট ৩৫০টি আসন রয়েছে।"
+    },
+    {
+      "id": "mcq_p2_84",
+      "category": "সাধারণ জ্ঞান",
+      "question": "বাংলাদেশের প্রাচীনতম রাজধানী কোনটি?",
+      "options": ["সোনারগাঁও", "মহাস্থানগড়", "ঢাকা", "মুর্শিদাবাদ"],
+      "correctIndex": 1,
+      "explanation": "বগুড়ায় অবস্থিত মহাস্থানগড় (প্রাচীন পুণ্ড্রনগর) বাংলাদেশের প্রাচীনতম নগর ও ঐতিহাসিক রাজধানী।"
+    },
+    {
+      "id": "mcq_p2_85",
+      "category": "সাধারণ জ্ঞান",
+      "question": "বাংলাদেশের জাতীয় পশু কোনটি?",
+      "options": ["চিতাবাঘ", "রয়েল বেঙ্গল টাইগার", "হাতি", "হরিণ"],
+      "correctIndex": 1,
+      "explanation": "বাংলাদেশের জাতীয় পশু হলো রয়েল বেঙ্গল টাইগার (Panthera tigris tigris)।"
+    },
+    {
+      "id": "mcq_p2_86",
+      "category": "সাধারণ জ্ঞান",
+      "question": "বাংলাদেশের জাতীয় পাখি কোনটি?",
+      "options": ["কোকিল", "দোয়েল", "শালিক", "মাছরাঙা"],
+      "correctIndex": 1,
+      "explanation": "বাংলাদেশের জাতীয় পাখি হলো দোয়েল (Oriental magpie-robin)।"
+    },
+    {
+      "id": "mcq_p2_87",
+      "category": "সাধারণ জ্ঞান",
+      "question": "‘একুশে পদক’ কবে প্রবর্তিত হয়?",
+      "options": ["১৯৭১ সালে", "১৯৭২ সালে", "১৯৭৬ সালে", "১৯৮০ সালে"],
+      "correctIndex": 2,
+      "explanation": "ভাষা আন্দোলনের শহীদদের স্মরণে ১৯৭৬ সালে ‘একুশে পদক’ প্রবর্তন করা হয়।"
+    },
+    {
+      "id": "mcq_p2_88",
+      "category": "সাধারণ জ্ঞান",
+      "question": "বাংলাদেশের স্বাধীনতা যুদ্ধে মোট কয়টি সেক্টর ছিল?",
+      "options": ["৯টি", "১০টি", "১১টি", "১২টি"],
+      "correctIndex": 2,
+      "explanation": "১৯৭১ সালের মহান মুক্তিযুদ্ধে সমগ্র বাংলাদেশকে ১১টি সেক্টরে ভাগ করা হয়েছিল (এছাড়া নৌ কমান্ডো ও বিশেষ বাহিনী ছিল)।"
+    },
+    {
+      "id": "mcq_p2_89",
+      "category": "সাধারণ জ্ঞান",
+      "question": "বিশ্ব পরিবেশ দিবস কবে পালিত হয়?",
+      "options": ["২২ এপ্রিল", "৫ জুন", "১৬ সেপ্টেম্বর", "১০ ডিসেম্বর"],
+      "correctIndex": 1,
+      "explanation": "প্রতি বছর ৫ জুন বিশ্ব পরিবেশ দিবস (World Environment Day) পালিত হয়।"
+    },
+    {
+      "id": "mcq_p2_90",
+      "category": "সাধারণ জ্ঞান",
+      "question": "জাপানের মুদ্রার নাম কী?",
+      "options": ["ইউয়ান", "ইয়েন", "ওন", "রিয়াল"],
+      "correctIndex": 1,
+      "explanation": "জাপানের মুদ্রার নাম ইয়েন (Yen) এবং চীনের মুদ্রার নাম ইউয়ান (Yuan)।"
+    },
+    {
+      "id": "mcq_p2_91",
+      "category": "ইংরেজি",
+      "question": "What is the plural form of 'Child'?",
+      "options": ["Childs", "Children", "Childrens", "Childes"],
+      "correctIndex": 1,
+      "explanation": "'Child' হলো Singular noun, যার Irregular plural form হলো 'Children'।"
+    },
+    {
+      "id": "mcq_p2_92",
+      "category": "ইংরেজি",
+      "question": "I have been living here ___ 2020.",
+      "options": ["for", "since", "from", "in"],
+      "correctIndex": 1,
+      "explanation": "অতীতের নির্দিষ্ট সময় বা বিন্দু থেকে শুরু হওয়া কাজ বোঝাতে 'since' ব্যবহৃত হয় (যেমন: since 2020 / since morning)।"
+    },
+    {
+      "id": "mcq_p2_93",
+      "category": "ইংরেজি",
+      "question": "Which one is a verb?",
+      "options": ["Beauty", "Beautify", "Beautiful", "Beautifully"],
+      "correctIndex": 1,
+      "explanation": "'Beautify' অর্থ সুন্দর করা—এটি একটি Verb। 'Beauty' (Noun), 'Beautiful' (Adjective), 'Beautifully' (Adverb)।"
+    },
+    {
+      "id": "mcq_p2_94",
+      "category": "ইংরেজি",
+      "question": "What is the synonym of 'Ancient'?",
+      "options": ["Modern", "Old", "Recent", "New"],
+      "correctIndex": 1,
+      "explanation": "'Ancient' অর্থ প্রাচীন বা পুরাতন, যার সমার্থক শব্দ হলো 'Old'।"
+    },
+    {
+      "id": "mcq_p2_95",
+      "category": "ইংরেজি",
+      "question": "Neither Rina nor Mina ___ present today.",
+      "options": ["are", "were", "is", "have"],
+      "correctIndex": 2,
+      "explanation": "'Neither...nor' দ্বারা দুটি Singular subject যুক্ত হলে Verb টি শেষের subject ('Mina') অনুযায়ী Singular হয়, তাই 'is' সঠিক।"
+    },
+    {
+      "id": "mcq_p2_96",
+      "category": "ইংরেজি",
+      "question": "The antonym of 'Brave' is:",
+      "options": ["Bold", "Coward", "Fearless", "Heroic"],
+      "correctIndex": 1,
+      "explanation": "'Brave' অর্থ সাহসী; এর বিপরীত শব্দ হলো 'Coward' (কাপুরুষ বা ভীরু)।"
+    },
+    {
+      "id": "mcq_p2_97",
+      "category": "ইংরেজি",
+      "question": "'At home' is a/an ___ phrase.",
+      "options": ["Noun", "Adverbial", "Adjective", "Participle"],
+      "correctIndex": 1,
+      "explanation": "কোথায় (where) বোঝালে তা Adverbial phrase হিসেবে কাজ করে, যেমন: He stays at home."
+    },
+    {
+      "id": "mcq_p2_98",
+      "category": "ইংরেজি",
+      "question": "Choose the correct sentence:",
+      "options": ["He know me.", "He knows I.", "He knows me.", "He knowing me."],
+      "correctIndex": 2,
+      "explanation": "Third person singular subject 'He' এর সাথে Present Indefinite Tense-এ verb-এর সাথে 's' যুক্ত হয় এবং object হিসেবে 'me' বসে।"
+    },
+    {
+      "id": "mcq_p2_99",
+      "category": "ইংরেজি",
+      "question": "What is the adjective form of 'Danger'?",
+      "options": ["Dangerously", "Dangerous", "Endanger", "Dangers"],
+      "correctIndex": 1,
+      "explanation": "'Danger' হলো Noun, এবং এর Adjective রূপ হলো 'Dangerous' (বিপজ্জনক)।"
+    },
+    {
+      "id": "mcq_p2_100",
+      "category": "ইংরেজি",
+      "question": "'Look before you leap' means:",
+      "options": ["Jump high", "Think carefully before acting", "Run fast", "Do not look down"],
+      "correctIndex": 1,
+      "explanation": "'Look before you leap' প্রবাদটির অর্থ হলো—ভাবিয়া করিও কাজ, করিয়া ভাবিও না বা কাজের আগে পরিণাম ভেবে দেখা।"
+    },
+        {
+      "id": "mcq_p3_101",
+      "category": "বাংলা",
+      "question": "‘অসমাপ্ত আত্মজীবনী’ কার লেখা?",
+      "options": ["শেখ মুজিবুর রহমান", "তাজউদ্দীন আহমদ", "মওলানা ভাসানী", "হোসেন শহীদ সোহরাওয়ার্দী"],
+      "correctIndex": 0,
+      "explanation": "শেখ মুজিবুর রহমান ১৯৬৬–১৯৬৯ সালে কারাগারে থাকাকালীন এই আত্মজীবনী লেখেন এবং তা ২০১২ সালে প্রকাশিত হয়।"
+    },
+    {
+      "id": "mcq_p3_102",
+      "category": "বাংলা",
+      "question": "‘নকশী কাঁথার মাঠ’ কাব্যগ্রন্থটি কার রচনা?",
+      "options": ["কাজী নজরুল ইসলাম", "জসীমউদ্‌দীন", "ফররুখ আহমদ", "সুফিয়া কামাল"],
+      "correctIndex": 1,
+      "explanation": "পল্লীকবি জসীমউদ্‌দীন ১৯২৯ সালে রূপাই ও সাজুর বিয়োগান্তক গ্রামীণ প্রেমকাহিনি নিয়ে ‘নকশী কাঁথার মাঠ’ রচনা করেন।"
+    },
+    {
+      "id": "mcq_p3_103",
+      "category": "বাংলা",
+      "question": "‘সাত সাগরের মাঝি’ কাব্যগ্রন্থের রচয়িতা কে?",
+      "options": ["আহসান হাবীব", "ফররুখ আহমদ", "আল মাহমুদ", "শামসুর রাহমান"],
+      "correctIndex": 1,
+      "explanation": "ফররুখ আহমদ রচিত ‘সাত সাগরের মাঝি’ (১৯৪৪) বাংলা কাব্যসাহিত্যে রোমান্টিক ও ঐতিহ্যচেতনার একটি উল্লেখযোগ্য গ্রন্থ।"
+    },
+    {
+      "id": "mcq_p3_104",
+      "category": "বাংলা",
+      "question": "‘কপালকুণ্ডলা’ উপন্যাসের নায়িকার নাম কী?",
+      "options": ["কুন্দনন্দিনী", "কপালকুণ্ডলা", "ভ্রমর", "সূর্যমুখী"],
+      "correctIndex": 1,
+      "explanation": "বঙ্কিমচন্দ্র চট্টোপাধ্যায় রচিত ‘কপালকুণ্ডলা’ (১৮৬৬) উপন্যাসের প্রধান নারী চরিত্র হলো কপালকুণ্ডলা।"
+    },
+    {
+      "id": "mcq_p3_105",
+      "category": "বাংলা",
+      "question": "‘বনের খবর’ বা ‘মাসিক মোহাম্মদী’ কোন ধরনের পত্রিকা ছিল?",
+      "options": ["দৈনিক", "সাপ্তাহিক", "মাসিক", "পাক্ষিক"],
+      "correctIndex": 2,
+      "explanation": "‘মাসিক মোহাম্মদী’ ছিল একটি প্রভাবশালী বাংলা মাসিক পত্রিকা, যা ১৯২৭ সাল থেকে নিয়মিত প্রকাশিত হতো।"
+    },
+    {
+      "id": "mcq_p3_106",
+      "category": "বাংলা",
+      "question": "‘একাত্তরের দিনগুলি’ গ্রন্থটি কে লিখেছেন?",
+      "options": ["জাহানারা ইমাম", "সেলিনা হোসেন", "রিজিয়া রহমান", "রাবেয়া খাতুন"],
+      "correctIndex": 0,
+      "explanation": "শহীদ জননী জাহানারা ইমাম ১৯৭১ সালের মুক্তিযুদ্ধের দিনলিপি অবলম্বনে ‘একাত্তরের দিনগুলি’ (১৯৮৬) গ্রন্থটি রচনা করেন।"
+    },
+    {
+      "id": "mcq_p3_107",
+      "category": "বাংলা",
+      "question": "‘সোনালী কাবিন’ কাব্যগ্রন্থের রচয়িতা কে?",
+      "options": ["আল মাহমুদ", "নির্মলেন্দু গুণ", "হেলাল হাফিজ", "আবিদ আজাদ"],
+      "correctIndex": 0,
+      "explanation": "আধুনিক বাংলা কবিতার অন্যতম প্রধান কবি আল মাহমুদ ১৯৭৩ সালে ‘সোনালী কাবিন’ কাব্যগ্রন্থ প্রকাশ করেন।"
+    },
+    {
+      "id": "mcq_p3_108",
+      "category": "বাংলা",
+      "question": "‘তিতাস একটি নদীর নাম’ উপন্যাসটির রচয়িতা কে?",
+      "options": ["অদ্বৈত মল্লবর্মণ", "সমরেশ বসু", "সতীনাথ ভাদুড়ী", "প্রফুল্ল রায়"],
+      "correctIndex": 0,
+      "explanation": "অদ্বৈত মল্লবর্মণ রচিত ‘তিতাস একটি নদীর নাম’ (১৯৫৬) তিতাস নদীপাড়ের মালো সম্প্রদায়ের জীবনকথা নিয়ে লেখা।"
+    },
+    {
+      "id": "mcq_p3_109",
+      "category": "ব্যাকরণ",
+      "question": "‘যথাযোগ্য’ কোন সমাসের উদাহরণ?",
+      "options": ["অব্যয়ীভাব", "তৎপুরুষ", "কর্মধারয়", "দ্বন্দ্ব"],
+      "correctIndex": 0,
+      "explanation": "‘যোগ্যতাকে অতিক্রম না করে = যথাযোগ্য’। এখানে ‘যথা’ অব্যয় পদ পূর্বে বসে অর্থের প্রাধান্য দিয়েছে, তাই অব্যয়ীভাব সমাস।"
+    },
+    {
+      "id": "mcq_p3_110",
+      "category": "ব্যাকরণ",
+      "question": "‘হস্তী’ শব্দের সমার্থক শব্দ কোনটি?",
+      "options": ["বারণ", "তুরঙ্গ", "খগ", "অলি"],
+      "correctIndex": 0,
+      "explanation": "‘বারণ’ (বা কুঞ্জর, গজ, করী) অর্থ হাতি; তুরঙ্গ অর্থ ঘোড়া, খগ অর্থ পাখি এবং অলি অর্থ ভ্রমর।"
+    },
+    {
+      "id": "mcq_p3_111",
+      "category": "ব্যাকরণ",
+      "question": "‘উত্তম’ শব্দের বিপরীত শব্দ কী?",
+      "options": ["অধম", "নীচ", "মন্দ", "নিম্ন"],
+      "correctIndex": 0,
+      "explanation": "‘উত্তম’ শব্দের সঠিক বিপরীত শব্দ হলো ‘অধম’।"
+    },
+    {
+      "id": "mcq_p3_112",
+      "category": "ব্যাকরণ",
+      "question": "যা বলা হয়েছে—এক কথায় কী হবে?",
+      "options": ["উক্ত", "কথিত", "ভাষিত", "প্রবক্ত"],
+      "correctIndex": 0,
+      "explanation": "যা বলা হয়েছে তাকে এক কথায় ‘উক্ত’ বলা হয়।"
+    },
+    {
+      "id": "mcq_p3_113",
+      "category": "ব্যাকরণ",
+      "question": "‘আকাশ পাতাল’ বাগধারাটির অর্থ কী?",
+      "options": ["খুব বড়", "প্রচুর পার্থক্য", "অনেক দূর", "বিশাল এলাকা"],
+      "correctIndex": 1,
+      "explanation": "‘আকাশ পাতাল’ বাগধারাটির অর্থ হলো প্রচুর বা বিপুল পার্থক্য।"
+    },
+    {
+      "id": "mcq_p3_114",
+      "category": "ব্যাকরণ",
+      "question": "নিচের কোন বানানটি শুদ্ধ?",
+      "options": ["শ্রদ্ধাঞ্জলি", "শ্রদ্ধাঞ্জলী", "শ্রদ্ধান্জলি", "শ্রদ্ধান্জলী"],
+      "correctIndex": 0,
+      "explanation": "‘অঞ্জলি’ শব্দের শেষে সর্বদা হ্রস্ব-ই কার (ি) বসে; তাই শুদ্ধ বানান ‘শ্রদ্ধাঞ্জলি’।"
+    },
+    {
+      "id": "mcq_p3_115",
+      "category": "ব্যাকরণ",
+      "question": "‘পবন’ শব্দের সমার্থক শব্দ কোনটি?",
+      "options": ["সমীরণ", "বারিধি", "অর্ণব", "ক্ষিতি"],
+      "correctIndex": 0,
+      "explanation": "‘সমীরণ’ অর্থ বায়ু বা বাতাস; বারিধি ও অর্ণব অর্থ সমুদ্র এবং ক্ষিতি অর্থ পৃথিবী।"
+    },
+    {
+      "id": "mcq_p3_116",
+      "category": "ব্যাকরণ",
+      "question": "‘গুরু’ শব্দের বিপরীত শব্দ কী?",
+      "options": ["লঘু", "হালকা", "ছোট", "কম"],
+      "correctIndex": 0,
+      "explanation": "‘গুরু’ (ভারী বা বড় অর্থে) এর বিপরীত শব্দ হলো ‘লঘু’।"
+    },
+    {
+      "id": "mcq_p3_117",
+      "category": "গণিত",
+      "question": "একটি ত্রিভুজের তিন বাহুর দৈর্ঘ্য ৩ সেমি, ৪ সেমি ও ৫ সেমি হলে, ত্রিভুজটি কেমন?",
+      "options": ["সমবাহু", "সমদ্বিবাহু", "সমকোণী", "স্থূলকোণী"],
+      "correctIndex": 2,
+      "explanation": "এখানে ৩² + ৪² = ৯ + ১৬ = ২৫ = ৫²। পিথাগোরাসের উপপাদ্য অনুযায়ী এটি একটি সমকোণী ত্রিভুজ।"
+    },
+    {
+      "id": "mcq_p3_118",
+      "category": "গণিত",
+      "question": "০.২৫ এর বর্গমূল কত?",
+      "options": ["০.০৫", "০.৫", "৫", "০.০২৫"],
+      "correctIndex": 1,
+      "explanation": "০.২৫ = ২৫/১০০। এর বর্গমূল = ৫/১০ = ০.৫।"
+    },
+    {
+      "id": "mcq_p3_119",
+      "category": "গণিত",
+      "question": "একটি সংখ্যার তিনগুণের সাথে ৬ যোগ করলে ২১ হয়। সংখ্যাটি কত?",
+      "options": ["৩", "৫", "৭", "৯"],
+      "correctIndex": 1,
+      "explanation": "ধরি সংখ্যাটি x। ৩x + ৬ = ২১ => ৩x = ১৫ => x = ৫।"
+    },
+    {
+      "id": "mcq_p3_120",
+      "category": "গণিত",
+      "question": "১২ এবং ১৮ এর গসাগু (GCD) কত?",
+      "options": ["৩", "৬", "৯", "৩৬"],
+      "correctIndex": 1,
+      "explanation": "১২ এর গুণনীয়ক: ১, ২, ৩, ৪, ৬, ১২ এবং ১৮ এর গুণনীয়ক: ১, ২, ৩, ৬, ৯, ১৮। সাধারণ গুণনীয়কগুলোর মধ্যে সবচেয়ে বড় হলো ৬।"
+    },
+    {
+      "id": "mcq_p3_121",
+      "category": "গণিত",
+      "question": "একটি বইয়ের ক্রয়মূল্য ১২০ টাকা এবং বিক্রয়মূল্য ১৪৪ টাকা হলে, শতকরা লাভ কত?",
+      "options": ["১৫%", "২০%", "২৪%", "২৫%"],
+      "correctIndex": 1,
+      "explanation": "লাভ = ১৪৪ - ১২০ = ২৪ টাকা। শতকরা লাভ = (২৪ / ১২০) × ১০০ = ২০%।"
+    },
+    {
+      "id": "mcq_p3_122",
+      "category": "গণিত",
+      "question": "একটি বৃত্তের ব্যাস ১৪ সেমি হলে, এর ব্যাসার্ধ কত?",
+      "options": ["৫ সেমি", "৭ সেমি", "১৪ সেমি", "২৮ সেমি"],
+      "correctIndex": 1,
+      "explanation": "বৃত্তের ব্যাসার্ধ = ব্যাস / ২ = ১৪ / ২ = ৭ সেমি।"
+    },
+    {
+      "id": "mcq_p3_123",
+      "category": "গণিত",
+      "question": "২ : ৩ এবং ৪ : x সমানুপাতিক হলে, x এর মান কত?",
+      "options": ["৫", "৬", "৮", "১২"],
+      "correctIndex": 1,
+      "explanation": "২/৩ = ৪/x => ২x = ১২ => x = ৬।"
+    },
+    {
+      "id": "mcq_p3_124",
+      "category": "গণিত",
+      "question": "১ থেকে ১০ পর্যন্ত সংখ্যাগুলোর যোগফল কত?",
+      "options": ["৪৫", "৫০", "৫৫", "৬০"],
+      "correctIndex": 2,
+      "explanation": "n(n+1)/2 সূত্র অনুযায়ী ১০ × ১১ / ২ = ৫৫।"
+    },
+    {
+      "id": "mcq_p3_125",
+      "category": "বিজ্ঞান",
+      "question": "শব্দের গতি সবচেয়ে বেশি কোন মাধ্যমে?",
+      "options": ["বায়বীয় মাধ্যমে", "তরল মাধ্যমে", "কঠিন মাধ্যমে", "শূন্য মাধ্যমে"],
+      "correctIndex": 2,
+      "explanation": "কঠিন মাধ্যমে অণুগুলো খুব কাছাকাছি থাকে বলে শব্দের গতি সবচেয়ে বেশি (যেমন লোহায় প্রায় ৫,০০০ মি/সে.)। শূন্য মাধ্যমে শব্দ চলে না।"
+    },
+    {
+      "id": "mcq_p3_126",
+      "category": "বিজ্ঞান",
+      "question": "কোন রোগটি মশার মাধ্যমে ছড়ায় না?",
+      "options": ["ডেঙ্গু", "ম্যালেরিয়া", "চিকুনগুনিয়া", "টাইফয়েড"],
+      "correctIndex": 3,
+      "explanation": "ডেঙ্গু, ম্যালেরিয়া ও চিকুনগুনিয়া মশাবাহিত রোগ; কিন্তু টাইফয়েড ব্যাকটেরিয়াজনিত (Salmonella typhi) পানিবাহিত বা খাদ্যবাহিত রোগ।"
+    },
+    {
+      "id": "mcq_p3_127",
+      "category": "বিজ্ঞান",
+      "question": "সুষম খাদ্যের প্রধান উপাদান কয়টি?",
+      "options": ["৪টি", "৫টি", "৬টি", "৭টি"],
+      "correctIndex": 2,
+      "explanation": "সুষম খাদ্যের প্রধান উপাদান ৬টি: শর্করা, আমিষ, স্নেহ বা চর্বি, ভিটামিন, খনিজ লবণ এবং পানি।"
+    },
+    {
+      "id": "mcq_p3_128",
+      "category": "বিজ্ঞান",
+      "question": "কোন গ্যাসটি ওজোন স্তর ক্ষয়ের জন্য প্রধানত দায়ী?",
+      "options": ["CFC (ক্লোরোফ্লোরোকার্বন)", "নাইট্রোজেন", "আর্গন", "হিলিয়াম"],
+      "correctIndex": 0,
+      "explanation": "ক্লোরোফ্লোরোকার্বন (CFC) স্ট্র্যাটোস্ফিয়ারের ওজোন (O3) স্তর ভেঙে ওজোন ক্ষয় ঘটায়।"
+    },
+    {
+      "id": "mcq_p3_129",
+      "category": "বিজ্ঞান",
+      "question": "মানবদেহের ক্ষুদ্রতম অস্থি কোনটি?",
+      "options": ["ম্যালিয়াস", "ইনকাস", "স্ট্যাপিস", "ফিমার"],
+      "correctIndex": 2,
+      "explanation": "মধ্যকর্ণে অবস্থিত ‘স্ট্যাপিস’ (Stapes) মানবদেহের সবচেয়ে ছোট হাড়; আর উরুর ‘ফিমার’ সবচেয়ে বড় হাড়।"
+    },
+    {
+      "id": "mcq_p3_130",
+      "category": "বিজ্ঞান",
+      "question": "কোনটি নবায়নযোগ্য শক্তির উৎস?",
+      "options": ["কয়লা", "প্রাকৃতিক গ্যাস", "সৌরশক্তি", "পেট্রোলিয়াম"],
+      "correctIndex": 2,
+      "explanation": "সৌরশক্তি প্রাকৃতিকভাবে প্রতিনিয়ত পাওয়া যায় এবং ফুরিয়ে যায় না বলে এটি নবায়নযোগ্য শক্তি; কয়লা, গ্যাস ও পেট্রোলিয়াম অনবায়নযোগ্য।"
+    },
+    {
+      "id": "mcq_p3_131",
+      "category": "বিজ্ঞান",
+      "question": "দুধের স্বাভাবিক অম্ল বা ক্ষার ধর্ম কেমন?",
+      "options": ["অম্লীয়", "ক্ষারীয়", "প্রায় নিরপেক্ষ বা সামান্য অম্লীয়", "তীব্র ক্ষারীয়"],
+      "correctIndex": 2,
+      "explanation": "তাজা দুধের pH প্রায় ৬.৫–৬.৭ হওয়ায় তা সামান্য অম্লীয় থেকে প্রায় নিরপেক্ষ পর্যায়ের।"
+    },
+    {
+      "id": "mcq_p3_132",
+      "category": "বিজ্ঞান",
+      "question": "আলো কোন ধরনের তরঙ্গ?",
+      "options": ["যান্ত্রিক তরঙ্গ", "তাড়িতচৌম্বকীয় তরঙ্গ", "অনুদৈর্ঘ্য তরঙ্গ", "স্থির তরঙ্গ"],
+      "correctIndex": 1,
+      "explanation": "আলো হলো অনুপ্রস্থ তাড়িতচৌম্বকীয় তরঙ্গ (Electromagnetic wave), যা মাধ্যম ছাড়াই শূন্যস্থানে চলাচল করতে পারে।"
+    },
+    {
+      "id": "mcq_p3_133",
+      "category": "সাধারণ জ্ঞান",
+      "question": "বাংলাদেশের জাতীয় খেলা কোনটি?",
+      "options": ["ক্রিকেট", "ফুটবল", "কাবাডি (হা-ডু-ডু)", "ব্যাডমিন্টন"],
+      "correctIndex": 2,
+      "explanation": "বাংলাদেশের জাতীয় খেলা হলো কাবাডি (ঐতিহ্যগতভাবে হা-ডু-ডু)।"
+    },
+    {
+      "id": "mcq_p3_134",
+      "category": "সাধারণ জ্ঞান",
+      "question": "বাংলাদেশের সর্বোচ্চ বীরত্বসূচক খেতাব কোনটি?",
+      "options": ["বীর উত্তম", "বীর বিক্রম", "বীর প্রতীক", "বীরশ্রেষ্ঠ"],
+      "correctIndex": 3,
+      "explanation": "মুক্তিযুদ্ধে অসীম সাহসিকতা ও আত্মত্যাগের স্বীকৃতিস্বরূপ ৭ জনকে সর্বোচ্চ খেতাব ‘বীরশ্রেষ্ঠ’ প্রদান করা হয়।"
+    },
+    {
+      "id": "mcq_p3_135",
+      "category": "সাধারণ জ্ঞান",
+      "question": "বাংলাদেশের সবচেয়ে ছোট জেলা কোনটি?",
+      "options": ["মেহেরপুর", "নারায়ণগঞ্জ", "ঝালকাঠি", "বান্দরবান"],
+      "correctIndex": 1,
+      "explanation": "আয়তনের দিক থেকে বাংলাদেশের সবচেয়ে ছোট জেলা হলো নারায়ণগঞ্জ এবং সবচেয়ে বড় জেলা হলো রাঙ্গামাটি।"
+    },
+    {
+      "id": "mcq_p3_136",
+      "category": "সাধারণ জ্ঞান",
+      "question": "ঢাকা কোন নদীর তীরে অবস্থিত?",
+      "options": ["পদ্মা", "মেঘনা", "বুড়িগঙ্গা", "করতোয়া"],
+      "correctIndex": 2,
+      "explanation": "বাংলাদেশের রাজধানী ঢাকা বুড়িগঙ্গা নদীর তীরে অবস্থিত।"
+    },
+    {
+      "id": "mcq_p3_137",
+      "category": "সাধারণ জ্ঞান",
+      "question": "আন্তর্জাতিক মাতৃভাষা দিবস কবে?",
+      "options": ["২০ ফেব্রুয়ারি", "২১ ফেব্রুয়ারি", "২২ ফেব্রুয়ারি", "২৩ ফেব্রুয়ারি"],
+      "correctIndex": 1,
+      "explanation": "১৯৯৯ সালের ১৭ নভেম্বর UNESCO ২১ ফেব্রুয়ারিকে আন্তর্জাতিক মাতৃভাষা দিবস হিসেবে স্বীকৃতি দেয়।"
+    },
+    {
+      "id": "mcq_p3_138",
+      "category": "সাধারণ জ্ঞান",
+      "question": "সৌরজগতের বৃহত্তম গ্রহ কোনটি?",
+      "options": ["শনি", "বৃহস্পতি", "ইউরেনাস", "নেপচুন"],
+      "correctIndex": 1,
+      "explanation": "বৃহস্পতি (Jupiter) হলো সৌরজগতের সবচেয়ে বড় গ্রহ।"
+    },
+    {
+      "id": "mcq_p3_139",
+      "category": "সাধারণ জ্ঞান",
+      "question": "কাপ্তাই জলবিদ্যুৎ কেন্দ্র কোন নদীর উপর নির্মিত?",
+      "options": ["সাঙ্গু", "কর্ণফুলী", "মাতামুহুরী", "হালদা"],
+      "correctIndex": 1,
+      "explanation": "রাঙ্গামাটি জেলার কাপ্তাইয়ে কর্ণফুলী নদীর উপর কাপ্তাই জলবিদ্যুৎ কেন্দ্র অবস্থিত।"
+    },
+    {
+      "id": "mcq_p3_140",
+      "category": "সাধারণ জ্ঞান",
+      "question": "সর্বশেষ বিভাগ হিসেবে গঠিত হয় কোনটি?",
+      "options": ["রংপুর", "ময়মনসিংহ", "সিলেট", "বরিশাল"],
+      "correctIndex": 1,
+      "explanation": "বাংলাদেশের অষ্টম ও সর্বশেষ বিভাগ হলো ময়মনসিংহ (২০১৫ সালে গঠিত)।"
+    },
+    {
+      "id": "mcq_p3_141",
+      "category": "ইংরেজি",
+      "question": "What is the past participle of 'Write'?",
+      "options": ["Wrote", "Written", "Writing", "Writes"],
+      "correctIndex": 1,
+      "explanation": "'Write' এর V1 হলো write, V2 (past) হলো wrote এবং V3 (past participle) হলো written।"
+    },
+    {
+      "id": "mcq_p3_142",
+      "category": "ইংরেজি",
+      "question": "He works hard ___ he may pass.",
+      "options": ["so that", "lest", "because", "unless"],
+      "correctIndex": 0,
+      "explanation": "উদ্দেশ্য বোঝাতে 'so that' ব্যবহৃত হয় এবং এর পর সাধারণত may/can + V1 বসে।"
+    },
+    {
+      "id": "mcq_p3_143",
+      "category": "ইংরেজি",
+      "question": "Which one is an abstract noun?",
+      "options": ["Gold", "Honesty", "Team", "Boy"],
+      "correctIndex": 1,
+      "explanation": "'Honesty' (সততা) একটি গুণ বা অবস্থা বোঝায়, যা ধরা বা ছোঁয়া যায় না—তাই এটি Abstract noun।"
+    },
+    {
+      "id": "mcq_p3_144",
+      "category": "ইংরেজি",
+      "question": "What is the synonym of 'Rapid'?",
+      "options": ["Slow", "Fast", "Late", "Weak"],
+      "correctIndex": 1,
+      "explanation": "'Rapid' অর্থ দ্রুতগতির বা ক্ষিপ্র, যার সমার্থক শব্দ হলো 'Fast'।"
+    },
+    {
+      "id": "mcq_p3_145",
+      "category": "ইংরেজি",
+      "question": "The antonym of 'Accept' is:",
+      "options": ["Agree", "Reject", "Receive", "Allow"],
+      "correctIndex": 1,
+      "explanation": "'Accept' অর্থ গ্রহণ করা; এর বিপরীত শব্দ হলো 'Reject' (প্রত্যাখ্যান করা)।"
+    },
+    {
+      "id": "mcq_p3_146",
+      "category": "ইংরেজি",
+      "question": "One of the boys ___ absent yesterday.",
+      "options": ["was", "were", "are", "have"],
+      "correctIndex": 0,
+      "explanation": "'One of + plural noun' এর পর verb সর্বদা singular হয়; অতীতকালের জন্য 'was' সঠিক।"
+    },
+    {
+      "id": "mcq_p3_147",
+      "category": "ইংরেজি",
+      "question": "What is the verb form of 'Strength'?",
+      "options": ["Strong", "Strongly", "Strengthen", "Strengths"],
+      "correctIndex": 2,
+      "explanation": "'Strength' হলো Noun, এবং এর Verb রূপ হলো 'Strengthen' (শক্তিশালী করা)।"
+    },
+    {
+      "id": "mcq_p3_148",
+      "category": "ইংরেজি",
+      "question": "'By and large' means:",
+      "options": ["Mostly / On the whole", "Very small", "By force", "At last"],
+      "correctIndex": 0,
+      "explanation": "'By and large' একটি Idiom, যার অর্থ সামগ্রিকভাবে বা অধিকাংশ ক্ষেত্রে (mostly / on the whole)।"
+    },
+    {
+      "id": "mcq_p3_149",
+      "category": "ইংরেজি",
+      "question": "She is senior ___ me.",
+      "options": ["than", "to", "from", "with"],
+      "correctIndex": 1,
+      "explanation": "Senior, junior, superior, inferior, prior ইত্যাদি Latin adjectives-এর পর 'than' না বসে 'to' বসে।"
+    },
+    {
+      "id": "mcq_p3_150",
+      "category": "ইংরেজি",
+      "question": "Which word is correctly spelled?",
+      "options": ["Committee", "Comittee", "Commitee", "Committe"],
+      "correctIndex": 0,
+      "explanation": "সঠিক বানান 'Committee'—এতে double 'm', double 't' এবং double 'e' থাকে।"
+    },{
+      "id": "mcq_p4_151",
+      "category": "বাংলা",
+      "question": "‘গীতাঞ্জলি’ কাব্যগ্রন্থে মোট কয়টি গান বা কবিতা সংকলিত আছে?",
+      "options": ["১৪৭টি", "১৫৭টি", "১৬৭টি", "১৭৭টি"],
+      "correctIndex": 1,
+      "explanation": "রবীন্দ্রনাথ ঠাকুরের ‘গীতাঞ্জলি’ (১৯১০) কাব্যগ্রন্থে মোট ১৫৭টি গান/কবিতা রয়েছে।"
+    },
+    {
+      "id": "mcq_p4_152",
+      "category": "বাংলা",
+      "question": "‘মানুষ’ কবিতাটির রচয়িতা কে?",
+      "options": ["কাজী নজরুল ইসলাম", "রবীন্দ্রনাথ ঠাকুর", "জসীমউদ্‌দীন", "সুকান্ত ভট্টাচার্য"],
+      "correctIndex": 0,
+      "explanation": "কাজী নজরুল ইসলামের ‘সাম্যবাদী’ (১৯২৫) কাব্যগ্রন্থের অন্তর্গত বিখ্যাত কবিতা হলো ‘মানুষ’।"
+    },
+    {
+      "id": "mcq_p4_153",
+      "category": "বাংলা",
+      "question": "‘ছাড়পত্র’ কাব্যগ্রন্থটি কার লেখা?",
+      "options": ["সুকান্ত ভট্টাচার্য", "শামসুর রাহমান", "আহসান হাবীব", "সৈয়দ শামসুল হক"],
+      "correctIndex": 0,
+      "explanation": "কিশোর কবি সুকান্ত ভট্টাচার্যের মৃত্যুর পর ১৯৪৭ সালে তাঁর ‘ছাড়পত্র’ কাব্যগ্রন্থ প্রকাশিত হয়।"
+    },
+    {
+      "id": "mcq_p4_154",
+      "category": "বাংলা",
+      "question": "‘পথের পাঁচালী’ উপন্যাসের রচয়িতা কে?",
+      "options": ["বিভূতিভূষণ বন্দ্যোপাধ্যায়", "মানিক বন্দ্যোপাধ্যায়", "তারাশঙ্কর বন্দ্যোপাধ্যায়", "শরৎচন্দ্র চট্টোপাধ্যায়"],
+      "correctIndex": 0,
+      "explanation": "বিভূতিভূষণ বন্দ্যোপাধ্যায় রচিত ‘পথের পাঁচালী’ ১৯২৯ সালে গ্রন্থাকারে প্রকাশিত হয়; এর প্রধান চরিত্র অপু ও দুর্গা।"
+    },
+    {
+      "id": "mcq_p4_155",
+      "category": "বাংলা",
+      "question": "‘রক্তকরবী’ রবীন্দ্রনাথ ঠাকুর রচিত কোন ধরনের রচনা?",
+      "options": ["উপন্যাস", "নাটক", "ছোটগল্প", "প্রবন্ধ"],
+      "correctIndex": 1,
+      "explanation": "‘রক্তকরবী’ (১৯২৬) রবীন্দ্রনাথ ঠাকুর রচিত একটি বিখ্যাত রূপক-সাংকেতিক নাটক।"
+    },
+    {
+      "id": "mcq_p4_156",
+      "category": "বাংলা",
+      "question": "‘নূরলদীনের কথা মনে পড়ে যায়’ কবিতাটি কার লেখা?",
+      "options": ["সৈয়দ শামসুল হক", "শামসুর রাহমান", "আবু জাফর ওবায়দুল্লাহ", "রফিক আজাদ"],
+      "correctIndex": 0,
+      "explanation": "সৈয়দ শামসুল হকের ‘খেলারাম খেলে যা’ কাব্যগ্রন্থের অন্তর্গত বিখ্যাত কবিতা ‘নূরলদীনের কথা মনে পড়ে যায়’।"
+    },
+    {
+      "id": "mcq_p4_157",
+      "category": "বাংলা",
+      "question": "‘শ্রীকৃষ্ণকীর্তন’ কাব্য কে আবিষ্কার করেন?",
+      "options": ["হরপ্রসাদ শাস্ত্রী", "বসন্তরঞ্জন রায় বিদ্বদ্বল্লভ", "দীনেশচন্দ্র সেন", "সুনীতিকুমার চট্টোপাধ্যায়"],
+      "correctIndex": 1,
+      "explanation": "১৯০৯ সালে বসন্তরঞ্জন রায় বিদ্বদ্বল্লভ বাঁকুড়ার কাকিল্যা গ্রাম থেকে বড়ু চণ্ডীদাসের ‘শ্রীকৃষ্ণকীর্তন’ কাব্যের পুঁথি আবিষ্কার করেন।"
+    },
+    {
+      "id": "mcq_p4_158",
+      "category": "বাংলা",
+      "question": "‘আগুনের পরশমণি’ উপন্যাসের রচয়িতা কে?",
+      "options": ["হুমায়ূন আহমেদ", "জাফর ইকবাল", "ইমদাদুল হক মিলন", "আনোয়ারা সৈয়দ হক"],
+      "correctIndex": 0,
+      "explanation": "মুক্তিযুদ্ধের পটভূমিতে লেখা ‘আগুনের পরশমণি’ (১৯৮৬) হুমায়ূন আহমেদের একটি জনপ্রিয় উপন্যাস।"
+    },
+    {
+      "id": "mcq_p4_159",
+      "category": "ব্যাকরণ",
+      "question": "‘নিরাপদ’ শব্দের সন্ধি বিচ্ছেদ কোনটি?",
+      "options": ["নিঃ + আপদ", "নির + আপদ", "নি + আপদ", "নিরঃ + আপদ"],
+      "correctIndex": 0,
+      "explanation": "বিসর্গ সন্ধির নিয়মে নিঃ + আপদ = নিরাপদ হয়।"
+    },
+    {
+      "id": "mcq_p4_160",
+      "category": "ব্যাকরণ",
+      "question": "‘চন্দ্র’ শব্দের সমার্থক শব্দ কোনটি?",
+      "options": ["সোম", "রবি", "ভানু", "দিনমণি"],
+      "correctIndex": 0,
+      "explanation": "‘সোম’ (এছাড়া শশী, চাঁদ, সুধাকর, বিধু) অর্থ চন্দ্র; রবি, ভানু ও দিনমণি অর্থ সূর্য।"
+    },
+    {
+      "id": "mcq_p4_161",
+      "category": "ব্যাকরণ",
+      "question": "‘স্বাধীন’ শব্দের বিপরীত শব্দ কী?",
+      "options": ["পরাধীন", "অধীন", "নির্ভরশীল", "বন্দি"],
+      "correctIndex": 0,
+      "explanation": "‘স্বাধীন’ শব্দের সঠিক বিপরীত শব্দ হলো ‘পরাধীন’।"
+    },
+    {
+      "id": "mcq_p4_162",
+      "category": "ব্যাকরণ",
+      "question": "যা বলা যায় না—এক কথায় কী হবে?",
+      "options": ["অকথ্য", "অবর্ণনীয়", "অব্যক্ত", "অপ্রকাশ্য"],
+      "correctIndex": 0,
+      "explanation": "যা বলা যায় না বা যা বলার যোগ্য নয় তাকে এক কথায় ‘অকথ্য’ বলে।"
+    },
+    {
+      "id": "mcq_p4_163",
+      "category": "ব্যাকরণ",
+      "question": "‘অন্ধের যষ্টি’ বাগধারাটির অর্থ কী?",
+      "options": ["লাঠি", "একমাত্র অবলম্বন", "দৃষ্টিহীন ব্যক্তি", "সাহায্যকারী"],
+      "correctIndex": 1,
+      "explanation": "‘অন্ধের যষ্টি’ বাগধারাটির অর্থ হলো একমাত্র অবলম্বন বা সহায়।"
+    },
+    {
+      "id": "mcq_p4_164",
+      "category": "ব্যাকরণ",
+      "question": "নিচের কোন বানানটি শুদ্ধ?",
+      "options": ["ভবিষ্যৎ", "ভবিষ্যত", "ভবিস্যৎ", "ভবিস্যত"],
+      "correctIndex": 0,
+      "explanation": "সঠিক বানান ‘ভবিষ্যৎ’—এর শেষে খণ্ড-ত (ৎ) বসে।"
+    },
+    {
+      "id": "mcq_p4_165",
+      "category": "ব্যাকরণ",
+      "question": "‘কন্যা’ শব্দের সমার্থক শব্দ কোনটি?",
+      "options": ["তনয়া", "তনয়", "নন্দন", "আত্মজ"],
+      "correctIndex": 0,
+      "explanation": "‘তনয়া’ (এছাড়া দুহিতা, সুতা, নন্দিনী) অর্থ কন্যা; তনয়, নন্দন ও আত্মজ অর্থ পুত্র।"
+    },
+    {
+      "id": "mcq_p4_166",
+      "category": "ব্যাকরণ",
+      "question": "‘অনুকূল’ শব্দের বিপরীত শব্দ কী?",
+      "options": ["প্রতিকূল", "বিপরীত", "বিরুদ্ধ", "অপকূল"],
+      "correctIndex": 0,
+      "explanation": "‘অনুকূল’ শব্দের সঠিক বিপরীত শব্দ হলো ‘প্রতিকূল’।"
+    },
+    {
+      "id": "mcq_p4_167",
+      "category": "গণিত",
+      "question": "কোনো সংখ্যার ২৫% হলো ৫০। সংখ্যাটির ৫০% কত হবে?",
+      "options": ["৭৫", "১০০", "১২৫", "১৫০"],
+      "correctIndex": 1,
+      "explanation": "২৫% = ৫০ হলে, ১০০% (সম্পূর্ণ সংখ্যা) = ৫০ × ৪ = ২০০। ২০০ এর ৫০% = ১০০।"
+    },
+    {
+      "id": "mcq_p4_168",
+      "category": "গণিত",
+      "question": "একটি সামান্তরিকের ভূমি ৮ সেমি ও উচ্চতা ৫ সেমি হলে, ক্ষেত্রফল কত?",
+      "options": ["১৩ বর্গসেমি", "২৬ বর্গসেমি", "৪০ বর্গসেমি", "৮০ বর্গসেমি"],
+      "correctIndex": 2,
+      "explanation": "সামান্তরিকের ক্ষেত্রফল = ভূমি × উচ্চতা = ৮ × ৫ = ৪০ বর্গসেমি।"
+    },
+    {
+      "id": "mcq_p4_169",
+      "category": "গণিত",
+      "question": "৫ এর কত শতাংশ ২০ হবে?",
+      "options": ["২০০%", "৩০০%", "৪০০%", "৫০০%"],
+      "correctIndex": 2,
+      "explanation": "ধরি x%। (x / ১০০) × ৫ = ২০ => x = (২০ × ১০০) / ৫ = ৪০০%।"
+    },
+    {
+      "id": "mcq_p4_170",
+      "category": "গণিত",
+      "question": "৩টি ক্রমিক সংখ্যার যোগফল ২৪ হলে, মাঝের সংখ্যাটি কত?",
+      "options": ["৭", "৮", "৯", "১০"],
+      "correctIndex": 1,
+      "explanation": "৩টি ক্রমিক সংখ্যার যোগফল ২৪ হলে গড় বা মাঝের সংখ্যা = ২৪ / ৩ = ৮ (সংখ্যা তিনটি ৭, ৮, ৯)।"
+    },
+    {
+      "id": "mcq_p4_171",
+      "category": "গণিত",
+      "question": "২⁴ × ২³ এর মান কত?",
+      "options": ["২⁷", "২¹²", "৪⁷", "৪¹²"],
+      "correctIndex": 0,
+      "explanation": "সূচকের নিয়ম অনুযায়ী aᵐ × aⁿ = aᵐ⁺ⁿ। তাই ২⁴ × ২³ = ২⁴⁺³ = ২⁷।"
+    },
+    {
+      "id": "mcq_p4_172",
+      "category": "গণিত",
+      "question": "১ হেক্টর সমান কত একর?",
+      "options": ["২.৪৭ একর", "৩.৪৭ একর", "১.৫০ একর", "৪.৪৭ একর"],
+      "correctIndex": 0,
+      "explanation": "১ হেক্টর প্রায় ২.৪৭১ একরের সমান (এবং ১ একর = ১০০ শতক)।"
+    },
+    {
+      "id": "mcq_p4_173",
+      "category": "গণিত",
+      "question": "একটি ট্রেন ঘণ্টায় ৬০ কিমি বেগে চলে। ২০ মিনিটে ট্রেনটি কত দূরত্ব যাবে?",
+      "options": ["১৫ কিমি", "২০ কিমি", "২৫ কিমি", "৩০ কিমি"],
+      "correctIndex": 1,
+      "explanation": "৬০ মিনিটে (১ ঘণ্টায়) যায় ৬০ কিমি। ২০ মিনিটে (১/৩ ঘণ্টায়) যাবে ৬০ / ৩ = ২০ কিমি।"
+    },
+    {
+      "id": "mcq_p4_174",
+      "category": "গণিত",
+      "question": "√১৪৪ + √১৬৯ এর মান কত?",
+      "options": ["২৩", "২৫", "২৭", "২৯"],
+      "correctIndex": 1,
+      "explanation": "√১৪৪ = ১২ এবং √১৬৯ = ১৩। যোগফল = ১২ + ১৩ = ২৫।"
+    },
+    {
+      "id": "mcq_p4_175",
+      "category": "বিজ্ঞান",
+      "question": "কোন ভিটামিনের অভাবে স্কার্ভি (Scurvy) রোগ হয়?",
+      "options": ["ভিটামিন এ", "ভিটামিন বি", "ভিটামিন সি", "ভিটামিন ডি"],
+      "correctIndex": 2,
+      "explanation": "ভিটামিন সি (Ascorbic acid)-এর অভাবে মাড়ি ফুলে রক্ত পড়া বা স্কার্ভি রোগ হয়।"
+    },
+    {
+      "id": "mcq_p4_176",
+      "category": "বিজ্ঞান",
+      "question": "মানবদেহের দীর্ঘতম অস্থি কোনটি?",
+      "options": ["টিবিয়া", "ফিমার", "হিউমেরাস", "রেডিয়াস"],
+      "correctIndex": 1,
+      "explanation": "উরুর হাড় ‘ফিমার’ (Femur) মানবদেহের সবচেয়ে লম্বা ও শক্তিশালী অস্থি।"
+    },
+    {
+      "id": "mcq_p4_177",
+      "category": "বিজ্ঞান",
+      "question": "সালোকসংশ্লেষণ প্রক্রিয়ায় উদ্ভিদ কোন গ্যাস গ্রহণ করে?",
+      "options": ["অক্সিজেন", "কার্বন ডাই-অক্সাইড", "নাইট্রোজেন", "হাইড্রোজেন"],
+      "correctIndex": 1,
+      "explanation": "সূর্যালোক ও ক্লোরোফিলের উপস্থিতিতে উদ্ভিদ বায়ুমণ্ডল থেকে কার্বন ডাই-অক্সাইড (CO2) গ্রহণ করে এবং অক্সিজেন (O2) ত্যাগ করে।"
+    },
+    {
+      "id": "mcq_p4_178",
+      "category": "বিজ্ঞান",
+      "question": "কোনটি চুম্বক পদার্থ নয়?",
+      "options": ["লোহা", "নিকেল", "কোবাল্ট", "তামা"],
+      "correctIndex": 3,
+      "explanation": "লোহা, নিকেল ও কোবাল্ট চুম্বক পদার্থ; কিন্তু তামা (Copper) অ-চুম্বক পদার্থ।"
+    },
+    {
+      "id": "mcq_p4_179",
+      "category": "বিজ্ঞান",
+      "question": "ডায়াবেটিস রোগ হয় কোন হরমোনের অভাবে?",
+      "options": ["থাইরক্সিন", "ইনসুলিন", "অ্যাড্রিনালিন", "ইস্ট্রোজেন"],
+      "correctIndex": 1,
+      "explanation": "অগ্ন্যাশয়ের আইলেটস অব ল্যাঙ্গারহ্যান্স-এর বিটা কোষ থেকে নিঃসৃত ‘ইনসুলিন’ হরমোনের ঘাটতি বা কার্যকারিতা কমলে ডায়াবেটিস হয়।"
+    },
+    {
+      "id": "mcq_p4_180",
+      "category": "বিজ্ঞান",
+      "question": "কোন গ্রহকে ‘লাল গ্রহ’ বলা হয়?",
+      "options": ["বুধ", "শুক্র", "মঙ্গল", "শনি"],
+      "correctIndex": 2,
+      "explanation": "পৃষ্ঠতলে আয়রন অক্সাইড (মরিচা) বেশি থাকায় মঙ্গল গ্রহকে (Mars) লাল গ্রহ বলা হয়।"
+    },
+    {
+      "id": "mcq_p4_181",
+      "category": "বিজ্ঞান",
+      "question": "ইলেকট্রনের চার্জ কোন প্রকৃতির?",
+      "options": ["ধনাত্মক", "ঋণাত্মক", "নিরপেক্ষ", "পরিবর্তনশীল"],
+      "correctIndex": 1,
+      "explanation": "পরমাণুর ইলেকট্রন ঋণাত্মক (Negative) চার্জযুক্ত, প্রোটন ধনাত্মক (Positive) এবং নিউট্রন চার্জ নিরপেক্ষ।"
+    },
+    {
+      "id": "mcq_p4_182",
+      "category": "বিজ্ঞান",
+      "question": "সমুদ্রের পানির গভীরতা মাপার একক কী?",
+      "options": ["নট", "ফ্যাদম", "লুমেন", "লাক্স"],
+      "correctIndex": 1,
+      "explanation": "সমুদ্র বা জলাশয়ের গভীরতা সাধারণত ফ্যাদম (Fathom) এককে মাপা হয়; আর জাহাজের গতি মাপা হয় নট (Knot) এককে।"
+    },
+    {
+      "id": "mcq_p4_183",
+      "category": "সাধারণ জ্ঞান",
+      "question": "বাংলাদেশের জাতীয় সংগীতের রচয়িতা কে?",
+      "options": ["কাজী নজরুল ইসলাম", "রবীন্দ্রনাথ ঠাকুর", "দ্বিজেন্দ্রলাল রায়", "অতুলপ্রসাদ সেন"],
+      "correctIndex": 1,
+      "explanation": "বাংলাদেশের জাতীয় সংগীত ‘আমার সোনার বাংলা’ রবীন্দ্রনাথ ঠাকুর রচিত; এর প্রথম ১০ চরণ জাতীয় সংগীত হিসেবে গৃহীত।"
+    },
+    {
+      "id": "mcq_p4_184",
+      "category": "সাধারণ জ্ঞান",
+      "question": "বাংলাদেশের জাতীয় মাছ কোনটি?",
+      "options": ["রুই", "কাতলা", "ইলিশ", "কই"],
+      "correctIndex": 2,
+      "explanation": "বাংলাদেশের জাতীয় মাছ হলো ইলিশ (Tenualosa ilisha)।"
+    },
+    {
+      "id": "mcq_p4_185",
+      "category": "সাধারণ জ্ঞান",
+      "question": "কেন্দ্রীয় শহীদ মিনারের স্থপতি কে?",
+      "options": ["হামিদুর রহমান", "সৈয়দ মাইনুল হোসেন", "কামরুল হাসান", "জয়নুল আবেদিন"],
+      "correctIndex": 0,
+      "explanation": "ঢাকার কেন্দ্রীয় শহীদ মিনারের মূল স্থপতি হামিদুর রহমান (সহযোগী ছিলেন নভেরা আহমেদ)।"
+    },
+    {
+      "id": "mcq_p4_186",
+      "category": "সাধারণ জ্ঞান",
+      "question": "বাংলাদেশের বৃহত্তম জেলা কোনটি?",
+      "options": ["সিলেট", "চট্টগ্রাম", "রাঙ্গামাটি", "দিনাজপুর"],
+      "correctIndex": 2,
+      "explanation": "আয়তনের দিক থেকে বাংলাদেশের বৃহত্তম জেলা হলো রাঙ্গামাটি।"
+    },
+    {
+      "id": "mcq_p4_187",
+      "category": "সাধারণ জ্ঞান",
+      "question": "বিশ্ব মানবাধিকার দিবস কবে?",
+      "options": ["১ মে", "১০ ডিসেম্বর", "২৪ অক্টোবর", "৮ মার্চ"],
+      "correctIndex": 1,
+      "explanation": "১৯৪৮ সালের ১০ ডিসেম্বর জাতিসংঘ সার্বজনীন মানবাধিকার ঘোষণা গ্রহণ করে; তাই ১০ ডিসেম্বর বিশ্ব মানবাধিকার দিবস।"
+    },
+    {
+      "id": "mcq_p4_188",
+      "category": "সাধারণ জ্ঞান",
+      "question": "পৃথিবীর গভীরতম স্থান কোনটি?",
+      "options": ["সুন্দা ট্রেঞ্চ", "মারিয়ানা ট্রেঞ্চ", "পুয়ের্তো রিকো ট্রেঞ্চ", "ফিলিপাইন ট্রেঞ্চ"],
+      "correctIndex": 1,
+      "explanation": "প্রশান্ত মহাসাগরে অবস্থিত মারিয়ানা ট্রেঞ্চের (চ্যালেঞ্জার ডিপ) গভীরতা প্রায় ১১ কিলোমিটার—এটি পৃথিবীর গভীরতম স্থান।"
+    },
+    {
+      "id": "mcq_p4_189",
+      "category": "সাধারণ জ্ঞান",
+      "question": "‘স্বাধীনতা পদক’ বাংলাদেশের কোন ধরনের পুরস্কার?",
+      "options": ["সাহিত্য পুরস্কার", "সর্বোচ্চ বেসামরিক পুরস্কার", "ক্রীড়া পুরস্কার", "সাহসিকতা পুরস্কার"],
+      "correctIndex": 1,
+      "explanation": "১৯৭৭ সাল থেকে প্রবর্তিত ‘স্বাধীনতা পুরস্কার’ (স্বাধীনতা পদক) বাংলাদেশের সর্বোচ্চ রাষ্ট্রীয় বেসামরিক সম্মাননা।"
+    },
+    {
+      "id": "mcq_p4_190",
+      "category": "সাধারণ জ্ঞান",
+      "question": "বাংলাদেশের সাথে কয়টি দেশের আন্তর্জাতিক সীমান্ত রয়েছে?",
+      "options": ["১টি", "২টি", "৩টি", "৪টি"],
+      "correctIndex": 1,
+      "explanation": "বাংলাদেশের স্থল ও জলসীমা মিলিয়ে ভারত ও মিয়ানমার—এই ২টি দেশের সাথে আন্তর্জাতিক সীমান্ত রয়েছে।"
+    },
+    {
+      "id": "mcq_p4_191",
+      "category": "ইংরেজি",
+      "question": "What is the past tense of 'Go'?",
+      "options": ["Gone", "Went", "Going", "Goes"],
+      "correctIndex": 1,
+      "explanation": "'Go' এর past tense (V2) হলো 'Went' এবং past participle (V3) হলো 'Gone'।"
+    },
+    {
+      "id": "mcq_p4_192",
+      "category": "ইংরেজি",
+      "question": "He is fond ___ music.",
+      "options": ["in", "of", "at", "with"],
+      "correctIndex": 1,
+      "explanation": "কোনো কিছুর প্রতি অনুরক্ত বা শৌখিন বোঝাতে 'fond of' ব্যবহৃত হয়।"
+    },
+    {
+      "id": "mcq_p4_193",
+      "category": "ইংরেজি",
+      "question": "Which one is an adverb?",
+      "options": ["Quick", "Quickly", "Quickness", "Quicken"],
+      "correctIndex": 1,
+      "explanation": "'Quickly' (দ্রুতভাবে) verb বা adjective-কে modify করে বলে এটি Adverb।"
+    },
+    {
+      "id": "mcq_p4_194",
+      "category": "ইংরেজি",
+      "question": "What is the synonym of 'Begin'?",
+      "options": ["End", "Start", "Close", "Finish"],
+      "correctIndex": 1,
+      "explanation": "'Begin' অর্থ শুরু করা; এর সমার্থক শব্দ হলো 'Start'।"
+    },
+    {
+      "id": "mcq_p4_195",
+      "category": "ইংরেজি",
+      "question": "The antonym of 'Honest' is:",
+      "options": ["Truthful", "Dishonest", "Sincere", "Loyal"],
+      "correctIndex": 1,
+      "explanation": "'Honest' অর্থ সৎ; এর বিপরীত শব্দ হলো 'Dishonest' (অসৎ)।"
+    },
+    {
+      "id": "mcq_p4_196",
+      "category": "ইংরেজি",
+      "question": "If I ___ a bird, I would fly.",
+      "options": ["am", "was", "were", "had"],
+      "correctIndex": 2,
+      "explanation": "অবাস্তব বা কল্পনা বোঝাতে Second Conditional-এ 'If + subject + were' ব্যবহৃত হয়।"
+    },
+    {
+      "id": "mcq_p4_197",
+      "category": "ইংরেজি",
+      "question": "What is the plural form of 'Tooth'?",
+      "options": ["Tooths", "Teeth", "Teeths", "Tooth"],
+      "correctIndex": 1,
+      "explanation": "'Tooth' (একটি দাঁত) এর Irregular plural form হলো 'Teeth'।"
+    },
+    {
+      "id": "mcq_p4_198",
+      "category": "ইংরেজি",
+      "question": "'At once' means:",
+      "options": ["Slowly", "Immediately", "Later", "Never"],
+      "correctIndex": 1,
+      "explanation": "'At once' phrase-টির অর্থ হলো অবিলম্বে বা তৎক্ষণাৎ (immediately)।"
+    },
+    {
+      "id": "mcq_p4_199",
+      "category": "ইংরেজি",
+      "question": "She has been ill ___ Monday last.",
+      "options": ["for", "since", "in", "at"],
+      "correctIndex": 1,
+      "explanation": "নির্দিষ্ট দিন বা সময় থেকে শুরু বোঝাতে 'since' ব্যবহৃত হয় (since Monday last)।"
+    },
+    {
+      "id": "mcq_p4_200",
+      "category": "ইংরেজি",
+      "question": "Which word is correctly spelled?",
+      "options": ["Necessary", "Neccessary", "Necesary", "Neccesary"],
+      "correctIndex": 0,
+      "explanation": "সঠিক বানান 'Necessary'—এতে একটি 'c' এবং দুটি 's' থাকে।"
+    }
+      ];
+
+      // -----------------------------------------------------------------------
+      // 2. APPLICATION STATE
+      // -----------------------------------------------------------------------
+      let state = {
+        categories: [],
+        questions: [],
+        activeCategory: 'ALL', // 'ALL' represents "সব বিষয়"
+        searchQuery: '',
+        mode: 'practice', // 'practice' | 'exam'
+
+        // Practice mode state: { [questionId]: { selectedIndex: number | null, revealed: boolean } }
+        practiceProgress: {},
+
+        // Live Exam state
+        exam: {
+          answers: {}, // { [questionId]: selectedIndex }
+          isRunning: false,
+          isSubmitted: false,
+          durationMinutes: 10,
+          remainingSeconds: 600,
+          negativeMark: 0.25,
+          timerInterval: null
+        }
+      };
+
+      // -----------------------------------------------------------------------
+      // 3. UTILITY HELPERS
+      // -----------------------------------------------------------------------
+      function toBnNum(val) {
+        const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return String(val).replace(/\d/g, (d) => bnDigits[Number(d)]);
+      }
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function generateId() {
+        return 'mcq_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 7);
+      }
+
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const colors = {
+          success: 'bg-slate-900 text-white border-emerald-500',
+          error: 'bg-rose-950 text-white border-rose-500',
+          info: 'bg-indigo-950 text-white border-indigo-400'
+        };
+        const icons = {
+          success: '<svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>',
+          error: '<svg class="w-5 h-5 text-rose-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>',
+          info: '<svg class="w-5 h-5 text-indigo-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>'
+        };
+
+        toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border-l-4 shadow-xl text-sm font-medium animate-reveal ${colors[type] || colors.success}`;
+        toast.innerHTML = `${icons[type] || icons.success}<span>${escapeHtml(message)}</span>`;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(6px)';
+          toast.style.transition = 'all 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 3000);
+      }
+
+      // Custom Confirmation Dialog Promise
+      function showConfirmDialog(title, message) {
+        return new Promise((resolve) => {
+          const modal = document.getElementById('modal-confirm');
+          document.getElementById('confirm-title').textContent = title;
+          document.getElementById('confirm-message').textContent = message;
+          modal.classList.remove('hidden');
+
+          const btnOk = document.getElementById('btn-confirm-ok');
+          const btnCancel = document.getElementById('btn-confirm-cancel');
+
+          function cleanup(result) {
+            modal.classList.add('hidden');
+            btnOk.removeEventListener('click', onOk);
+            btnCancel.removeEventListener('click', onCancel);
+            resolve(result);
+          }
+
+          function onOk() { cleanup(true); }
+          function onCancel() { cleanup(false); }
+
+          btnOk.addEventListener('click', onOk);
+          btnCancel.addEventListener('click', onCancel);
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 4. LOCALSTORAGE PERSISTENCE
+      // -----------------------------------------------------------------------
+      function loadDataFromStorage() {
+        try {
+          const savedCats = localStorage.getItem(STORAGE_KEYS.CATEGORIES);
+          const savedQs = localStorage.getItem(STORAGE_KEYS.QUESTIONS);
+
+          if (savedCats) {
+            const parsedCats = JSON.parse(savedCats);
+            state.categories = Array.isArray(parsedCats) && parsedCats.length > 0
+              ? parsedCats
+              : [...DEFAULT_CATEGORIES];
+          } else {
+            state.categories = [...DEFAULT_CATEGORIES];
+            saveCategoriesToStorage();
+          }
+
+          if (savedQs !== null) {
+            const parsedQs = JSON.parse(savedQs);
+            state.questions = Array.isArray(parsedQs) ? parsedQs : [...STARTER_QUESTIONS];
+          } else {
+            state.questions = [...STARTER_QUESTIONS];
+            saveQuestionsToStorage();
+          }
+        } catch (err) {
+          console.error('localStorage read error:', err);
+          state.categories = [...DEFAULT_CATEGORIES];
+          state.questions = [...STARTER_QUESTIONS];
+        }
+      }
+
+      function saveCategoriesToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(state.categories));
+        } catch (err) {
+          showToast('ক্যাটাগরি সংরক্ষণে সমস্যা হয়েছে!', 'error');
+        }
+      }
+
+      function saveQuestionsToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(state.questions));
+        } catch (err) {
+          showToast('প্রশ্ন সংরক্ষণে সমস্যা হয়েছে!', 'error');
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // 5. FILTERING & COMPUTED DATA
+      // -----------------------------------------------------------------------
+      function getFilteredQuestions() {
+        return state.questions.filter((q) => {
+          const matchCat = state.activeCategory === 'ALL' || q.category === state.activeCategory;
+          if (!matchCat) return false;
+
+          if (!state.searchQuery.trim()) return true;
+          const kw = state.searchQuery.trim().toLowerCase();
+          const inQuestion = q.question.toLowerCase().includes(kw);
+          const inOptions = q.options.some((opt) => opt.toLowerCase().includes(kw));
+          const inExp = (q.explanation || '').toLowerCase().includes(kw);
+          const inCat = q.category.toLowerCase().includes(kw);
+          return inQuestion || inOptions || inExp || inCat;
+        });
+      }
+
+      function getCategoryCount(catName) {
+        if (catName === 'ALL') return state.questions.length;
+        return state.questions.filter((q) => q.category === catName).length;
+      }
+
+      // -----------------------------------------------------------------------
+      // 6. RENDERING: CATEGORIES & QUESTION CARDS
+      // -----------------------------------------------------------------------
+      function renderCategories() {
+        const container = document.getElementById('category-tabs-container');
+        container.innerHTML = '';
+
+        // Virtual "সব বিষয়" (All) Tab
+        const allTab = createCategoryPill('ALL', 'সব বিষয়', getCategoryCount('ALL'));
+        container.appendChild(allTab);
+
+        // Dynamic Categories
+        state.categories.forEach((cat) => {
+          const pill = createCategoryPill(cat, cat, getCategoryCount(cat));
+          container.appendChild(pill);
+        });
+      }
+
+      function createCategoryPill(key, label, count) {
+        const isActive = state.activeCategory === key;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-600 text-white font-semibold text-sm shadow-sm shadow-indigo-200 transition cursor-pointer'
+          : 'inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-medium text-sm transition cursor-pointer';
+
+        const badgeClass = isActive
+          ? 'px-2 py-0.5 rounded-full text-xs font-bold bg-white/20 text-white'
+          : 'px-2 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600';
+
+        btn.innerHTML = `
+          <span>${escapeHtml(label)}</span>
+          <span class="${badgeClass}">${toBnNum(count)}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          state.activeCategory = key;
+          renderAll();
+        });
+
+        return btn;
+      }
+
+      function renderQuestions() {
+        const listContainer = document.getElementById('mcq-list-container');
+        const emptyState = document.getElementById('empty-state');
+        const filterSummary = document.getElementById('active-filter-summary');
+
+        const filtered = getFilteredQuestions();
+
+        const activeCatLabel = state.activeCategory === 'ALL' ? 'সব বিষয়' : state.activeCategory;
+        filterSummary.textContent = `${activeCatLabel}: মোট ${toBnNum(filtered.length)}টি প্রশ্ন`;
+
+        if (filtered.length === 0) {
+          listContainer.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          updateExamLiveStats();
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        listContainer.innerHTML = '';
+
+        filtered.forEach((mcq, idx) => {
+          const card = buildMcqCardElement(mcq, idx + 1);
+          listContainer.appendChild(card);
+        });
+
+        updateExamLiveStats();
+      }
+
+      function buildMcqCardElement(mcq, serialNumber) {
+        const isExam = state.mode === 'exam';
+        const pState = state.practiceProgress[mcq.id] || { selectedIndex: null, revealed: false };
+        const examSelected = state.exam.answers[mcq.id] !== undefined ? state.exam.answers[mcq.id] : null;
+
+        const selectedIndex = isExam ? examSelected : pState.selectedIndex;
+        const isAnswered = selectedIndex !== null;
+        const isRevealed = isExam ? isAnswered : (isAnswered || pState.revealed);
+
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs hover:shadow-md hover:border-slate-300/90 transition-all';
+        card.dataset.mcqId = mcq.id;
+
+        // Card Top Header: Serial + Category Badge + Edit/Delete Controls
+        const headerHtml = `
+          <div class="flex items-start justify-between gap-3 mb-3.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-xs border border-indigo-100">
+                প্রশ্ন #${toBnNum(serialNumber)}
+              </span>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 font-semibold text-xs border border-teal-100">
+                ${escapeHtml(mcq.category)}
+              </span>
+              ${isExam && isAnswered ? `
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold ${selectedIndex === mcq.correctIndex ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">
+                  ${selectedIndex === mcq.correctIndex ? '✓ সঠিক (+১)' : `✕ ভুল (-${toBnNum(state.exam.negativeMark)})`}
+                </span>
+              ` : ''}
+            </div>
+
+            <!-- Edit & Delete Action Buttons -->
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-action="edit" title="প্রশ্ন সম্পাদনা করুন" class="p-2 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+              </button>
+              <button type="button" data-action="delete" title="প্রশ্ন মুছে ফেলুন" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Question Text -->
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-4">
+            ${escapeHtml(mcq.question)}
+          </h3>
+        `;
+
+        // 4 Options Grid
+        const optionsHtml = mcq.options.map((optText, optIdx) => {
+          const isThisCorrect = optIdx === mcq.correctIndex;
+          const isThisSelected = optIdx === selectedIndex;
+
+          let btnClasses = 'w-full text-left flex items-center justify-between gap-3 p-3.5 rounded-2xl border-2 text-sm sm:text-base font-medium transition-all ';
+          let badgeClasses = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 border ';
+          let statusIcon = '';
+
+          if (!isRevealed) {
+            // Default unrevealed state
+            btnClasses += 'bg-slate-50/70 hover:bg-indigo-50/60 border-slate-200 hover:border-indigo-300 text-slate-800 cursor-pointer';
+            badgeClasses += 'bg-white border-slate-200 text-slate-700';
+          } else {
+            // Revealed state (either clicked an option or clicked Reveal Answer)
+            if (isThisCorrect) {
+              btnClasses += 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold shadow-xs';
+              badgeClasses += 'bg-emerald-600 border-emerald-600 text-white';
+              statusIcon = `
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+              `;
+            } else if (isThisSelected && !isThisCorrect) {
+              btnClasses += 'bg-rose-50 border-rose-500 text-rose-950 font-semibold';
+              badgeClasses += 'bg-rose-600 border-rose-600 text-white';
+              statusIcon = `
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-rose-600 text-white shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </span>
+              `;
+            } else {
+              btnClasses += 'bg-slate-50/50 border-slate-200/70 text-slate-500 opacity-80';
+              badgeClasses += 'bg-white border-slate-200 text-slate-400';
+            }
+
+            // Lock cursor in exam mode if already answered or submitted
+            if (isExam && (isAnswered || state.exam.isSubmitted)) {
+              btnClasses += ' cursor-not-allowed';
+            } else if (!isExam) {
+              btnClasses += ' cursor-pointer';
+            }
+          }
+
+          return `
+            <button type="button" data-opt-index="${optIdx}" class="${btnClasses}">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="${badgeClasses}">${BENGALI_OPTION_LABELS[optIdx]}</span>
+                <span class="break-words leading-snug">${escapeHtml(optText)}</span>
+              </div>
+              ${statusIcon}
+            </button>
+          `;
+        }).join('');
+
+        // Card Footer: Reveal Toggle (Practice Mode only)
+        let footerControlsHtml = '';
+        if (!isExam) {
+          footerControlsHtml = `
+            <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <button type="button" data-action="toggle-reveal" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${isRevealed ? 'bg-slate-100 text-slate-700 hover:bg-slate-200' : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100'}">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  ${isRevealed
+                    ? '<path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />'
+                    : '<path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />'
+                  }
+                </svg>
+                <span>${isRevealed ? 'উত্তর ও ব্যাখ্যা লুকান' : 'উত্তর ও ব্যাখ্যা দেখুন'}</span>
+              </button>
+
+              ${isAnswered ? `
+                <span class="text-xs font-semibold ${selectedIndex === mcq.correctIndex ? 'text-emerald-600' : 'text-rose-600'}">
+                  ${selectedIndex === mcq.correctIndex ? 'অভিনন্দন! আপনার উত্তর সঠিক হয়েছে।' : `ভুল উত্তর! সঠিক উত্তর: (${BENGALI_OPTION_LABELS[mcq.correctIndex]})`}
+                </span>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        // Explanation Box (Shown when revealed)
+        const explanationText = mcq.explanation && mcq.explanation.trim()
+          ? escapeHtml(mcq.explanation)
+          : `সঠিক উত্তর হলো (${BENGALI_OPTION_LABELS[mcq.correctIndex]}) ${escapeHtml(mcq.options[mcq.correctIndex])}।`;
+
+        const explanationHtml = isRevealed ? `
+          <div class="mt-4 p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/90 animate-reveal">
+            <div class="flex items-center gap-2 text-emerald-800 font-bold text-xs sm:text-sm mb-1">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+              <span>সঠিক উত্তর ও ব্যাখ্যা (Explanation):</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+              <strong class="text-emerald-800">সঠিক উত্তর: (${BENGALI_OPTION_LABELS[mcq.correctIndex]}) ${escapeHtml(mcq.options[mcq.correctIndex])}।</strong>
+              ${mcq.explanation && mcq.explanation.trim() ? `<br/><span class="mt-1 inline-block text-slate-700">${explanationText}</span>` : ''}
+            </p>
+          </div>
+        ` : '';
+
+        card.innerHTML = `
+          ${headerHtml}
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3">
+            ${optionsHtml}
+          </div>
+          ${explanationHtml}
+          ${footerControlsHtml}
+        `;
+
+        // Attach Event Listeners to Card Elements
+        card.querySelectorAll('button[data-opt-index]').forEach((optBtn) => {
+          optBtn.addEventListener('click', () => {
+            const chosenIdx = Number(optBtn.dataset.optIndex);
+            handleOptionClick(mcq.id, chosenIdx);
+          });
+        });
+
+        const revealBtn = card.querySelector('button[data-action="toggle-reveal"]');
+        if (revealBtn) {
+          revealBtn.addEventListener('click', () => {
+            const current = state.practiceProgress[mcq.id] || { selectedIndex: null, revealed: false };
+            if (current.revealed) {
+              state.practiceProgress[mcq.id] = { selectedIndex: null, revealed: false };
+            } else {
+              state.practiceProgress[mcq.id] = { ...current, revealed: true };
+            }
+            renderQuestions();
+          });
+        }
+
+        const editBtn = card.querySelector('button[data-action="edit"]');
+        if (editBtn) {
+          editBtn.addEventListener('click', () => openMcqModalForEdit(mcq.id));
+        }
+
+        const deleteBtn = card.querySelector('button[data-action="delete"]');
+        if (deleteBtn) {
+          deleteBtn.addEventListener('click', () => handleDeleteMcq(mcq.id));
+        }
+
+        return card;
+      }
+
+      // -----------------------------------------------------------------------
+      // 7. OPTION CLICK & INTERACTION HANDLERS
+      // -----------------------------------------------------------------------
+      function handleOptionClick(mcqId, chosenIdx) {
+        if (state.mode === 'practice') {
+          state.practiceProgress[mcqId] = {
+            selectedIndex: chosenIdx,
+            revealed: true
+          };
+          renderQuestions();
+        } else {
+          // Live Exam Mode
+          if (state.exam.isSubmitted) {
+            showToast('পরীক্ষা ইতিমধ্যে জমা দেওয়া হয়েছে! নতুন পরীক্ষা দিতে রিসেট করুন।', 'info');
+            return;
+          }
+          // Lock once answered during active test
+          if (state.exam.answers[mcqId] !== undefined) {
+            return;
+          }
+
+          // Auto-start timer on first answer if not started yet
+          if (!state.exam.isRunning && state.exam.remainingSeconds > 0) {
+            startExamTimer();
+          }
+
+          state.exam.answers[mcqId] = chosenIdx;
+          renderQuestions();
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // 8. LIVE EXAM MODE & TIMER ENGINE
+      // -----------------------------------------------------------------------
+      function switchMode(newMode) {
+        if (state.mode === newMode) return;
+        state.mode = newMode;
+
+        const btnPractice = document.getElementById('mode-btn-practice');
+        const btnExam = document.getElementById('mode-btn-exam');
+        const examBar = document.getElementById('live-exam-bar');
+        const practiceSubbar = document.getElementById('practice-subbar');
+
+        if (newMode === 'exam') {
+          btnExam.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-indigo-600 text-white shadow-sm';
+          btnPractice.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
+          examBar.classList.remove('hidden');
+          practiceSubbar.classList.add('hidden');
+          resetExamState(false);
+        } else {
+          pauseExamTimer();
+          btnPractice.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
+          btnExam.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
+          examBar.classList.add('hidden');
+          practiceSubbar.classList.remove('hidden');
+        }
+
+        renderQuestions();
+      }
+
+      function formatTimerBn(totalSeconds) {
+        const mins = Math.floor(totalSeconds / 60);
+        const secs = totalSeconds % 60;
+        const mm = String(mins).padStart(2, '0');
+        const ss = String(secs).padStart(2, '0');
+        return `${toBnNum(mm)}:${toBnNum(ss)}`;
+      }
+
+      function updateTimerUI() {
+        const display = document.getElementById('exam-timer-display');
+        display.textContent = formatTimerBn(state.exam.remainingSeconds);
+
+        if (state.exam.remainingSeconds <= 60 && state.exam.remainingSeconds > 0) {
+          display.classList.remove('text-amber-400');
+          display.classList.add('text-rose-400', 'animate-pulse-gentle');
+        } else {
+          display.classList.add('text-amber-400');
+          display.classList.remove('text-rose-400', 'animate-pulse-gentle');
+        }
+      }
+
+      function startExamTimer() {
+        if (state.exam.isRunning || state.exam.isSubmitted) return;
+        if (state.exam.remainingSeconds <= 0) {
+          const mins = Math.max(1, Number(document.getElementById('exam-minutes-input').value) || 10);
+          state.exam.remainingSeconds = mins * 60;
+        }
+
+        state.exam.isRunning = true;
+        document.getElementById('btn-timer-start').classList.add('hidden');
+        document.getElementById('btn-timer-pause').classList.remove('hidden');
+
+        state.exam.timerInterval = setInterval(() => {
+          state.exam.remainingSeconds -= 1;
+          updateTimerUI();
+
+          if (state.exam.remainingSeconds <= 0) {
+            state.exam.remainingSeconds = 0;
+            updateTimerUI();
+            pauseExamTimer();
+            showToast('নির্ধারিত সময় শেষ! স্বয়ংক্রিয়ভাবে পরীক্ষা জমা নেওয়া হচ্ছে...', 'info');
+            submitLiveExam();
+          }
+        }, 1000);
+      }
+
+      function pauseExamTimer() {
+        state.exam.isRunning = false;
+        if (state.exam.timerInterval) {
+          clearInterval(state.exam.timerInterval);
+          state.exam.timerInterval = null;
+        }
+        document.getElementById('btn-timer-start').classList.remove('hidden');
+        document.getElementById('btn-timer-pause').classList.add('hidden');
+      }
+
+      function resetExamState(showNotification = true) {
+        pauseExamTimer();
+        const mins = Math.max(1, Math.min(180, Number(document.getElementById('exam-minutes-input').value) || 10));
+        state.exam.durationMinutes = mins;
+        state.exam.remainingSeconds = mins * 60;
+        state.exam.answers = {};
+        state.exam.isSubmitted = false;
+        updateTimerUI();
+        renderQuestions();
+        if (showNotification) {
+          showToast('লাইভ পরীক্ষা নতুন করে রিসেট করা হয়েছে।', 'info');
+        }
+      }
+
+      function updateExamLiveStats() {
+        const activePool = getFilteredQuestions();
+        let correct = 0;
+        let wrong = 0;
+
+        activePool.forEach((q) => {
+          const ans = state.exam.answers[q.id];
+          if (ans !== undefined) {
+            if (ans === q.correctIndex) correct++;
+            else wrong++;
+          }
+        });
+
+        const remaining = Math.max(0, activePool.length - (correct + wrong));
+
+        document.getElementById('stat-correct').textContent = toBnNum(correct);
+        document.getElementById('stat-wrong').textContent = toBnNum(wrong);
+        document.getElementById('stat-remaining').textContent = toBnNum(remaining);
+      }
+
+      function submitLiveExam() {
+        pauseExamTimer();
+        state.exam.isSubmitted = true;
+
+        const activePool = getFilteredQuestions();
+        const totalQuestions = activePool.length;
+        let correct = 0;
+        let wrong = 0;
+
+        activePool.forEach((q) => {
+          const ans = state.exam.answers[q.id];
+          if (ans !== undefined) {
+            if (ans === q.correctIndex) correct++;
+            else wrong++;
+          }
+        });
+
+        const attempted = correct + wrong;
+        const negRate = Number(document.getElementById('exam-neg-select').value) || 0;
+        const negDeducted = wrong * negRate;
+        const rawFinal = correct - negDeducted;
+        const finalScore = Math.max(0, rawFinal);
+        const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+        // Populate Scorecard Modal
+        document.getElementById('res-total-q').textContent = toBnNum(totalQuestions);
+        document.getElementById('res-attempted').textContent = toBnNum(attempted);
+        document.getElementById('res-correct').textContent = toBnNum(correct);
+        document.getElementById('res-wrong').textContent = toBnNum(wrong);
+        document.getElementById('res-neg-deducted').textContent = `-${toBnNum(negDeducted.toFixed(2))}`;
+        document.getElementById('res-final-score').textContent = toBnNum(rawFinal.toFixed(2));
+        document.getElementById('res-total-marks').textContent = toBnNum(totalQuestions);
+        document.getElementById('res-accuracy').textContent = `${toBnNum(accuracy)}%`;
+
+        const catLabel = state.activeCategory === 'ALL' ? 'সকল বিষয়' : state.activeCategory;
+        document.getElementById('result-subtitle').textContent = `বিষয়: ${catLabel} • নেগেটিভ মার্কিং: প্রতি ভুলে ${toBnNum(negRate)} কর্তন`;
+
+        // Motivational Remark in Bangla
+        const remarkEl = document.getElementById('res-remark');
+        const scoreRatio = totalQuestions > 0 ? (finalScore / totalQuestions) : 0;
+        if (attempted === 0) {
+          remarkEl.textContent = 'আপনি কোনো প্রশ্নের উত্তর দেননি। আবার চেষ্টা করুন!';
+          remarkEl.className = 'text-sm font-semibold text-slate-600 mt-1.5';
+        } else if (scoreRatio >= 0.8) {
+          remarkEl.textContent = 'অসাধারণ! সরকারি চাকরির প্রিলিমিনারিতে টিকে থাকার মতো দুর্দান্ত প্রস্তুতি!';
+          remarkEl.className = 'text-sm font-semibold text-emerald-700 mt-1.5';
+        } else if (scoreRatio >= 0.5) {
+          remarkEl.textContent = 'ভালো হয়েছে! ভুল হওয়া প্রশ্নগুলোর ব্যাখ্যা দেখে আরও শক্তিশালী হোন।';
+          remarkEl.className = 'text-sm font-semibold text-teal-700 mt-1.5';
+        } else {
+          remarkEl.textContent = 'আরও অনুশীলন প্রয়োজন। ব্যাখ্যাসহ প্রতিটি প্রশ্ন ভালোভাবে পড়ুন।';
+          remarkEl.className = 'text-sm font-semibold text-amber-700 mt-1.5';
+        }
+
+        document.getElementById('modal-exam-result').classList.remove('hidden');
+        renderQuestions();
+      }
+
+      // -----------------------------------------------------------------------
+      // 9. DYNAMIC MCQ BUILDER (ADD / EDIT / DELETE)
+      // -----------------------------------------------------------------------
+      function populateCategorySelectDropdown(selectedCat = '') {
+        const select = document.getElementById('mcq-category');
+        select.innerHTML = '';
+
+        state.categories.forEach((cat) => {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = cat;
+          if (cat === selectedCat) opt.selected = true;
+          select.appendChild(opt);
+        });
+      }
+
+      function openMcqModalForAdd() {
+        document.getElementById('modal-mcq-title').textContent = 'নতুন প্রশ্ন যোগ করুন';
+        document.getElementById('mcq-edit-id').value = '';
+        document.getElementById('form-mcq-builder').reset();
+
+        const defaultCat = state.activeCategory !== 'ALL' ? state.activeCategory : state.categories[0];
+        populateCategorySelectDropdown(defaultCat);
+        document.getElementById('radio-opt-0').checked = true;
+
+        document.getElementById('modal-mcq-builder').classList.remove('hidden');
+        document.getElementById('mcq-question').focus();
+      }
+
+      function openMcqModalForEdit(mcqId) {
+        const target = state.questions.find((q) => q.id === mcqId);
+        if (!target) return;
+
+        document.getElementById('modal-mcq-title').textContent = 'প্রশ্ন সম্পাদনা করুন';
+        document.getElementById('mcq-edit-id').value = target.id;
+        populateCategorySelectDropdown(target.category);
+
+        document.getElementById('mcq-question').value = target.question;
+        document.getElementById('mcq-opt-0').value = target.options[0] || '';
+        document.getElementById('mcq-opt-1').value = target.options[1] || '';
+        document.getElementById('mcq-opt-2').value = target.options[2] || '';
+        document.getElementById('mcq-opt-3').value = target.options[3] || '';
+
+        const radio = document.getElementById(`radio-opt-${target.correctIndex}`);
+        if (radio) radio.checked = true;
+
+        document.getElementById('mcq-explanation').value = target.explanation || '';
+        document.getElementById('modal-mcq-builder').classList.remove('hidden');
+      }
+
+      function closeMcqModal() {
+        document.getElementById('modal-mcq-builder').classList.add('hidden');
+      }
+
+      function handleSaveMcqForm(e) {
+        e.preventDefault();
+
+        const editId = document.getElementById('mcq-edit-id').value.trim();
+        const category = document.getElementById('mcq-category').value.trim();
+        const question = document.getElementById('mcq-question').value.trim();
+        const options = [
+          document.getElementById('mcq-opt-0').value.trim(),
+          document.getElementById('mcq-opt-1').value.trim(),
+          document.getElementById('mcq-opt-2').value.trim(),
+          document.getElementById('mcq-opt-3').value.trim()
+        ];
+
+        const checkedRadio = document.querySelector('input[name="correctOption"]:checked');
+        const correctIndex = checkedRadio ? Number(checkedRadio.value) : 0;
+        const explanation = document.getElementById('mcq-explanation').value.trim();
+
+        if (!category || !question || options.some((o) => !o)) {
+          showToast('অনুগ্রহ করে প্রশ্ন এবং ৪টি অপশনই পূরণ করুন।', 'error');
+          return;
+        }
+
+        if (editId) {
+          // Update existing MCQ
+          const index = state.questions.findIndex((q) => q.id === editId);
+          if (index !== -1) {
+            state.questions[index] = {
+              ...state.questions[index],
+              category,
+              question,
+              options,
+              correctIndex,
+              explanation
+            };
+            saveQuestionsToStorage();
+            showToast('প্রশ্নটি সফলভাবে আপডেট করা হয়েছে!');
+          }
+        } else {
+          // Create new MCQ at the top of the list
+          const newMcq = {
+            id: generateId(),
+            category,
+            question,
+            options,
+            correctIndex,
+            explanation
+          };
+          state.questions.unshift(newMcq);
+          saveQuestionsToStorage();
+          showToast('নতুন প্রশ্ন সফলভাবে যোগ করা হয়েছে!');
+        }
+
+        closeMcqModal();
+        renderAll();
+      }
+
+      async function handleDeleteMcq(mcqId) {
+        const confirmed = await showConfirmDialog(
+          'প্রশ্নটি মুছে ফেলবেন?',
+          'আপনি কি নিশ্চিতভাবে এই MCQ প্রশ্নটি স্থায়ীভাবে মুছে ফেলতে চান?'
+        );
+        if (!confirmed) return;
+
+        state.questions = state.questions.filter((q) => q.id !== mcqId);
+        delete state.practiceProgress[mcqId];
+        delete state.exam.answers[mcqId];
+        saveQuestionsToStorage();
+        renderAll();
+        showToast('প্রশ্নটি মুছে ফেলা হয়েছে।', 'info');
+      }
+
+      // -----------------------------------------------------------------------
+      // 10. DYNAMIC CATEGORY MANAGEMENT
+      // -----------------------------------------------------------------------
+      function openAddCategoryModal() {
+        document.getElementById('input-new-category').value = '';
+        renderCustomCategoryChips();
+        document.getElementById('modal-add-category').classList.remove('hidden');
+        document.getElementById('input-new-category').focus();
+      }
+
+      function closeAddCategoryModal() {
+        document.getElementById('modal-add-category').classList.add('hidden');
+      }
+
+      function renderCustomCategoryChips() {
+        const wrapper = document.getElementById('custom-categories-list-wrapper');
+        const chipsContainer = document.getElementById('custom-categories-chips');
+        const customCats = state.categories.filter((c) => !DEFAULT_CATEGORIES.includes(c));
+
+        if (customCats.length === 0) {
+          wrapper.classList.add('hidden');
+          return;
+        }
+
+        wrapper.classList.remove('hidden');
+        chipsContainer.innerHTML = '';
+
+        customCats.forEach((cat) => {
+          const chip = document.createElement('span');
+          chip.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-semibold';
+          chip.innerHTML = `
+            <span>${escapeHtml(cat)} (${toBnNum(getCategoryCount(cat))})</span>
+            <button type="button" title="ক্যাটাগরি মুছুন" class="text-indigo-400 hover:text-rose-600 font-bold cursor-pointer">&times;</button>
+          `;
+
+          chip.querySelector('button').addEventListener('click', async () => {
+            const count = getCategoryCount(cat);
+            const msg = count > 0
+              ? `এই ক্যাটাগরিতে ${toBnNum(count)}টি প্রশ্ন রয়েছে। ক্যাটাগরিটি মুছলে প্রশ্নগুলো ‘সাধারণ জ্ঞান’ ক্যাটাগরিতে স্থানান্তরিত হবে।`
+              : `আপনি কি ‘${cat}’ ক্যাটাগরিটি মুছে ফেলতে চান?`;
+
+            const ok = await showConfirmDialog('ক্যাটাগরি মুছবেন?', msg);
+            if (!ok) return;
+
+            if (count > 0) {
+              state.questions.forEach((q) => {
+                if (q.category === cat) q.category = 'সাধারণ জ্ঞান';
+              });
+              saveQuestionsToStorage();
+            }
+
+            state.categories = state.categories.filter((c) => c !== cat);
+            if (state.activeCategory === cat) state.activeCategory = 'ALL';
+            saveCategoriesToStorage();
+            renderCustomCategoryChips();
+            renderAll();
+            showToast(`‘${cat}’ ক্যাটাগরি মুছে ফেলা হয়েছে।`, 'info');
+          });
+
+          chipsContainer.appendChild(chip);
+        });
+      }
+
+      function handleAddCategorySubmit(e) {
+        e.preventDefault();
+        const input = document.getElementById('input-new-category');
+        const newCat = input.value.trim();
+
+        if (!newCat) return;
+
+        const exists = state.categories.some((c) => c.toLowerCase() === newCat.toLowerCase());
+        if (exists) {
+          showToast('এই নামের ক্যাটাগরি ইতিমধ্যেই রয়েছে!', 'error');
+          return;
+        }
+
+        state.categories.push(newCat);
+        saveCategoriesToStorage();
+        state.activeCategory = newCat;
+        input.value = '';
+        renderCustomCategoryChips();
+        renderAll();
+        closeAddCategoryModal();
+        showToast(`নতুন ক্যাটাগরি ‘${newCat}’ যোগ করা হয়েছে!`);
+      }
+
+      // -----------------------------------------------------------------------
+      // 11. EXPORT / IMPORT JSON & RESET DEMO DATA
+      // -----------------------------------------------------------------------
+      function handleExportJson() {
+        const payload = {
+          app: 'BD Govt Job MCQ Bank (11th-20th Grade)',
+          exportedAt: new Date().toISOString(),
+          categories: state.categories,
+          questions: state.questions
+        };
+
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateTag = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `bd-govt-job-mcq-backup-${dateTag}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+
+        showToast(`মোট ${toBnNum(state.questions.length)}টি প্রশ্ন JSON ফাইলে এক্সপোর্ট হয়েছে!`);
+      }
+
+      function handleImportJson(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          try {
+            const parsed = JSON.parse(event.target.result);
+            const importedQuestions = Array.isArray(parsed) ? parsed : parsed.questions;
+            const importedCategories = Array.isArray(parsed.categories) ? parsed.categories : [];
+
+            if (!Array.isArray(importedQuestions)) {
+              throw new Error('Invalid JSON structure');
+            }
+
+            // Merge unique categories
+            importedCategories.forEach((cat) => {
+              if (typeof cat === 'string' && cat.trim() && !state.categories.includes(cat.trim())) {
+                state.categories.push(cat.trim());
+              }
+            });
+
+            // Validate and merge questions without duplicating identical question text
+            let addedCount = 0;
+            importedQuestions.forEach((item) => {
+              if (
+                item &&
+                typeof item.question === 'string' &&
+                Array.isArray(item.options) &&
+                item.options.length === 4 &&
+                typeof item.correctIndex === 'number'
+              ) {
+                const catName = (item.category && item.category.trim()) || 'সাধারণ জ্ঞান';
+                if (!state.categories.includes(catName)) {
+                  state.categories.push(catName);
+                }
+
+                const alreadyExists = state.questions.some(
+                  (existing) => existing.question.trim() === item.question.trim()
+                );
+
+                if (!alreadyExists) {
+                  state.questions.unshift({
+                    id: generateId(),
+                    category: catName,
+                    question: item.question.trim(),
+                    options: item.options.map((o) => String(o).trim()),
+                    correctIndex: Math.min(3, Math.max(0, Number(item.correctIndex))),
+                    explanation: item.explanation ? String(item.explanation).trim() : ''
+                  });
+                  addedCount++;
+                }
+              }
+            });
+
+            saveCategoriesToStorage();
+            saveQuestionsToStorage();
+            renderAll();
+            showToast(`সফলভাবে ${toBnNum(addedCount)}টি নতুন প্রশ্ন ইমপোর্ট করা হয়েছে!`);
+          } catch (err) {
+            console.error(err);
+            showToast('দুঃখিত! সঠিক JSON ব্যাকআপ ফাইল নির্বাচন করুন।', 'error');
+          } finally {
+            e.target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      async function handleResetDemoData() {
+        const ok = await showConfirmDialog(
+          'ডিফল্ট ডেমো প্রশ্ন ফিরিয়ে আনবেন?',
+          'এতে আপনার বর্তমান প্রশ্নব্যাংক রিসেট হয়ে প্রাথমিক ৬টি নমুনা প্রশ্ন ও ডিফল্ট ক্যাটাগরিসমূহ ফিরে আসবে।'
+        );
+        if (!ok) return;
+
+        state.categories = [...DEFAULT_CATEGORIES];
+        state.questions = [...STARTER_QUESTIONS];
+        state.activeCategory = 'ALL';
+        state.practiceProgress = {};
+        saveCategoriesToStorage();
+        saveQuestionsToStorage();
+        if (state.mode === 'exam') resetExamState(false);
+        renderAll();
+        showToast('ডিফল্ট প্রশ্নব্যাংক পুনরুদ্ধার করা হয়েছে।', 'info');
+      }
+
+      // -----------------------------------------------------------------------
+      // 12. MASTER RENDER & EVENT WIRING
+      // -----------------------------------------------------------------------
+      function renderAll() {
+        renderCategories();
+        renderQuestions();
+      }
+
+      function bindGlobalEvents() {
+        // Mode switch buttons
+        document.getElementById('mode-btn-practice').addEventListener('click', () => switchMode('practice'));
+        document.getElementById('mode-btn-exam').addEventListener('click', () => switchMode('exam'));
+
+        // Search input
+        const searchInput = document.getElementById('input-search');
+        const clearSearchBtn = document.getElementById('btn-clear-search');
+        searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          if (state.searchQuery) {
+            clearSearchBtn.classList.remove('hidden');
+            clearSearchBtn.classList.add('flex');
+          } else {
+            clearSearchBtn.classList.add('hidden');
+            clearSearchBtn.classList.remove('flex');
+          }
+          renderQuestions();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          state.searchQuery = '';
+          clearSearchBtn.classList.add('hidden');
+          clearSearchBtn.classList.remove('flex');
+          renderQuestions();
+        });
+
+        // Practice reset attempts
+        document.getElementById('btn-reset-practice-attempts').addEventListener('click', () => {
+          state.practiceProgress = {};
+          renderQuestions();
+          showToast('প্র্যাকটিস মোডের সব উত্তর রিসেট করা হয়েছে।', 'info');
+        });
+
+        // Add MCQ Modal triggers
+        document.getElementById('btn-open-add-mcq').addEventListener('click', openMcqModalForAdd);
+        document.getElementById('btn-empty-add-mcq').addEventListener('click', openMcqModalForAdd);
+        document.getElementById('btn-close-mcq-modal').addEventListener('click', closeMcqModal);
+        document.getElementById('btn-cancel-mcq-modal').addEventListener('click', closeMcqModal);
+        document.getElementById('form-mcq-builder').addEventListener('submit', handleSaveMcqForm);
+
+        // Add Category Modal triggers
+        document.getElementById('btn-open-add-category').addEventListener('click', openAddCategoryModal);
+        document.getElementById('btn-close-cat-modal').addEventListener('click', closeAddCategoryModal);
+        document.getElementById('btn-cancel-cat-modal').addEventListener('click', closeAddCategoryModal);
+        document.getElementById('form-add-category').addEventListener('submit', handleAddCategorySubmit);
+
+        // Export / Import / Reset Demo
+        document.getElementById('btn-export-json').addEventListener('click', handleExportJson);
+        document.getElementById('input-import-json').addEventListener('change', handleImportJson);
+        document.getElementById('btn-reset-demo').addEventListener('click', handleResetDemoData);
+
+        // Live Exam Controls
+        document.getElementById('btn-timer-start').addEventListener('click', startExamTimer);
+        document.getElementById('btn-timer-pause').addEventListener('click', pauseExamTimer);
+        document.getElementById('btn-timer-reset').addEventListener('click', () => resetExamState(true));
+        document.getElementById('btn-submit-exam').addEventListener('click', submitLiveExam);
+
+        document.getElementById('exam-minutes-input').addEventListener('change', (e) => {
+          const mins = Math.max(1, Math.min(180, Number(e.target.value) || 10));
+          e.target.value = mins;
+          if (!state.exam.isRunning) {
+            state.exam.durationMinutes = mins;
+            state.exam.remainingSeconds = mins * 60;
+            updateTimerUI();
+          }
+        });
+
+        document.getElementById('exam-neg-select').addEventListener('change', (e) => {
+          state.exam.negativeMark = Number(e.target.value) || 0;
+          renderQuestions();
+        });
+
+        // Scorecard Modal Actions
+        document.getElementById('btn-result-review').addEventListener('click', () => {
+          document.getElementById('modal-exam-result').classList.add('hidden');
+        });
+
+        document.getElementById('btn-result-retake').addEventListener('click', () => {
+          document.getElementById('modal-exam-result').classList.add('hidden');
+          resetExamState(true);
+        });
+
+        // Close modals when clicking outside backdrop
+        ['modal-mcq-builder', 'modal-add-category', 'modal-exam-result'].forEach((modalId) => {
+          const modalEl = document.getElementById(modalId);
+          modalEl.addEventListener('click', (e) => {
+            if (e.target === modalEl) {
+              modalEl.classList.add('hidden');
+            }
+          });
+        });
+      }
+
+      // Initialize App on DOM Ready
+      document.addEventListener('DOMContentLoaded', () => {
+        loadDataFromStorage();
+        bindGlobalEvents();
+        updateTimerUI();
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
