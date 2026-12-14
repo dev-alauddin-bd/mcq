@@ -316,7 +316,7 @@
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 py-4 mt-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p>সরকারি চাকরি প্রস্তুতি (১১তম - ২০তম গ্রেড) • আপনার সব তথ্য ব্রাউজারের <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">localStorage</code>-এ স্বয়ংক্রিয়ভাবে সংরক্ষিত থাকে।</p>
+      <p>সরকারি চাকরি প্রস্তুতি (১১তম - ২০তম গ্রেড) • এই সেশনে করা পরিবর্তন পৃষ্ঠা রিফ্রেশ করলে হারিয়ে যাবে।</p>
       <p>নিয়মিত অনুশীলনই সাফল্যের চাবিকাঠি</p>
     </div>
   </footer>
@@ -560,11 +560,6 @@
       // -----------------------------------------------------------------------
       // 1. CONSTANTS & DEFAULT STARTER DATA
       // -----------------------------------------------------------------------
-      const STORAGE_KEYS = {
-        CATEGORIES: 'bd_govt_job_mcq_categories_v1',
-        QUESTIONS: 'bd_govt_job_mcq_questions_v1'
-      };
-
       const DEFAULT_CATEGORIES = [
         'বাংলা',
         'ব্যাকরণ',
@@ -3374,8 +3369,7 @@
       "options": ["চৈতন্যভাগবত", "চৈতন্যচরিতামৃত", "শ্রীচৈতন্যমঙ্গল", "কড়চা"],
       "correctIndex": 1,
       "explanation": "কৃষ্ণদাস কবিরাজ রচিত ‘শ্রীশ্রীচৈতন্যচরিতামৃত’ বাংলা সাহিত্যের প্রথম সার্থক ও শ্রেষ্ঠ জীবনীগ্রন্থ।"
-    }
-,[
+    },
   {
     "id": "mcq_p1_351",
     "category": "বাংলা",
@@ -3923,54 +3917,6 @@
           btnOk.addEventListener('click', onOk);
           btnCancel.addEventListener('click', onCancel);
         });
-      }
-
-      // -----------------------------------------------------------------------
-      // 4. LOCALSTORAGE PERSISTENCE
-      // -----------------------------------------------------------------------
-      function loadDataFromStorage() {
-        try {
-          const savedCats = localStorage.getItem(STORAGE_KEYS.CATEGORIES);
-          const savedQs = localStorage.getItem(STORAGE_KEYS.QUESTIONS);
-
-          if (savedCats) {
-            const parsedCats = JSON.parse(savedCats);
-            state.categories = Array.isArray(parsedCats) && parsedCats.length > 0
-              ? parsedCats
-              : [...DEFAULT_CATEGORIES];
-          } else {
-            state.categories = [...DEFAULT_CATEGORIES];
-            saveCategoriesToStorage();
-          }
-
-          if (savedQs !== null) {
-            const parsedQs = JSON.parse(savedQs);
-            state.questions = Array.isArray(parsedQs) ? parsedQs : [...STARTER_QUESTIONS];
-          } else {
-            state.questions = [...STARTER_QUESTIONS];
-            saveQuestionsToStorage();
-          }
-        } catch (err) {
-          console.error('localStorage read error:', err);
-          state.categories = [...DEFAULT_CATEGORIES];
-          state.questions = [...STARTER_QUESTIONS];
-        }
-      }
-
-      function saveCategoriesToStorage() {
-        try {
-          localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(state.categories));
-        } catch (err) {
-          showToast('ক্যাটাগরি সংরক্ষণে সমস্যা হয়েছে!', 'error');
-        }
-      }
-
-      function saveQuestionsToStorage() {
-        try {
-          localStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(state.questions));
-        } catch (err) {
-          showToast('প্রশ্ন সংরক্ষণে সমস্যা হয়েছে!', 'error');
-        }
       }
 
       // -----------------------------------------------------------------------
@@ -4560,7 +4506,6 @@
               correctIndex,
               explanation
             };
-            saveQuestionsToStorage();
             showToast('প্রশ্নটি সফলভাবে আপডেট করা হয়েছে!');
           }
         } else {
@@ -4574,7 +4519,6 @@
             explanation
           };
           state.questions.unshift(newMcq);
-          saveQuestionsToStorage();
           showToast('নতুন প্রশ্ন সফলভাবে যোগ করা হয়েছে!');
         }
 
@@ -4592,7 +4536,6 @@
         state.questions = state.questions.filter((q) => q.id !== mcqId);
         delete state.practiceProgress[mcqId];
         delete state.exam.answers[mcqId];
-        saveQuestionsToStorage();
         renderAll();
         showToast('প্রশ্নটি মুছে ফেলা হয়েছে।', 'info');
       }
@@ -4645,12 +4588,10 @@
               state.questions.forEach((q) => {
                 if (q.category === cat) q.category = 'সাধারণ জ্ঞান';
               });
-              saveQuestionsToStorage();
             }
 
             state.categories = state.categories.filter((c) => c !== cat);
             if (state.activeCategory === cat) state.activeCategory = 'ALL';
-            saveCategoriesToStorage();
             renderCustomCategoryChips();
             renderAll();
             showToast(`‘${cat}’ ক্যাটাগরি মুছে ফেলা হয়েছে।`, 'info');
@@ -4674,7 +4615,6 @@
         }
 
         state.categories.push(newCat);
-        saveCategoriesToStorage();
         state.activeCategory = newCat;
         input.value = '';
         renderCustomCategoryChips();
@@ -4763,8 +4703,6 @@
               }
             });
 
-            saveCategoriesToStorage();
-            saveQuestionsToStorage();
             renderAll();
             showToast(`সফলভাবে ${toBnNum(addedCount)}টি নতুন প্রশ্ন ইমপোর্ট করা হয়েছে!`);
           } catch (err) {
@@ -4788,8 +4726,6 @@
         state.questions = [...STARTER_QUESTIONS];
         state.activeCategory = 'ALL';
         state.practiceProgress = {};
-        saveCategoriesToStorage();
-        saveQuestionsToStorage();
         if (state.mode === 'exam') resetExamState(false);
         renderAll();
         showToast('ডিফল্ট প্রশ্নব্যাংক পুনরুদ্ধার করা হয়েছে।', 'info');
@@ -4900,7 +4836,6 @@
 
       // Initialize App on DOM Ready
       document.addEventListener('DOMContentLoaded', () => {
-        loadDataFromStorage();
         bindGlobalEvents();
         updateTimerUI();
         renderAll();
