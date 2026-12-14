@@ -152,11 +152,17 @@
         
         <!-- Segmented Mode Toggle -->
         <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/80 self-start w-full sm:w-auto">
-          <button id="mode-btn-practice" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm">
+          <button id="mode-btn-view" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
             </svg>
-            <span>প্র্যাকটিস / রিডিং মোড</span>
+            <span>রিডিং / ভিউ মোড</span>
+          </button>
+          <button id="mode-btn-hidden" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+            </svg>
+            <span>হিডেন মোড</span>
           </button>
           <button id="mode-btn-exam" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -279,11 +285,11 @@
 
     <!-- Practice Mode Quick Controls Bar -->
     <div id="practice-subbar" class="mb-5 flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200/80 shadow-xs">
-      <p class="text-xs sm:text-sm text-slate-600">
-        যেকোনো অপশনে ক্লিক করে উত্তর যাচাই করুন অথবা <span class="font-semibold text-indigo-600">“উত্তর ও ব্যাখ্যা দেখুন”</span> বাটনে ক্লিক করুন।
+      <p id="practice-subbar-text" class="text-xs sm:text-sm text-slate-600">
+        উত্তর ও ব্যাখ্যা সবসময় দেখা যাচ্ছে। ভিউ মোডে অপশনে ক্লিক করা যাবে না।
       </p>
       <div class="flex items-center gap-2">
-        <button id="btn-reset-practice-attempts" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+        <button id="btn-reset-practice-attempts" type="button" class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
           সব উত্তর রিসেট করুন
         </button>
       </div>
@@ -3828,7 +3834,7 @@
         questions: [],
         activeCategory: 'ALL', // 'ALL' represents "সব বিষয়"
         searchQuery: '',
-        mode: 'practice', // 'practice' | 'exam'
+        mode: 'view', // 'view' | 'hidden' | 'exam'
 
         // Practice mode state: { [questionId]: { selectedIndex: number | null, revealed: boolean } }
         practiceProgress: {},
@@ -4014,13 +4020,15 @@
       }
 
       function buildMcqCardElement(mcq, serialNumber) {
+        const isView = state.mode === 'view';
+        const isHidden = state.mode === 'hidden';
         const isExam = state.mode === 'exam';
         const pState = state.practiceProgress[mcq.id] || { selectedIndex: null, revealed: false };
         const examSelected = state.exam.answers[mcq.id] !== undefined ? state.exam.answers[mcq.id] : null;
 
         const selectedIndex = isExam ? examSelected : pState.selectedIndex;
         const isAnswered = selectedIndex !== null;
-        const isRevealed = isExam ? isAnswered : (isAnswered || pState.revealed);
+        const isRevealed = isView || (isExam ? isAnswered : (isAnswered || pState.revealed));
 
         const card = document.createElement('article');
         card.className = 'bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs hover:shadow-md hover:border-slate-300/90 transition-all';
@@ -4043,7 +4051,7 @@
               ` : ''}
             </div>
 
-            <!-- Edit & Delete Action Buttons -->
+            ${!isView && !isExam ? `<!-- Edit & Delete Action Buttons -->
             <div class="flex items-center gap-1 shrink-0">
               <button type="button" data-action="edit" title="প্রশ্ন সম্পাদনা করুন" class="p-2 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -4055,7 +4063,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                 </svg>
               </button>
-            </div>
+            </div>` : ''}
           </div>
 
           <!-- Question Text -->
@@ -4105,7 +4113,9 @@
             }
 
             // Lock cursor in exam mode if already answered or submitted
-            if (isExam && (isAnswered || state.exam.isSubmitted)) {
+            if (isView) {
+              btnClasses += ' cursor-default';
+            } else if (isExam && (isAnswered || state.exam.isSubmitted)) {
               btnClasses += ' cursor-not-allowed';
             } else if (!isExam) {
               btnClasses += ' cursor-pointer';
@@ -4113,7 +4123,7 @@
           }
 
           return `
-            <button type="button" data-opt-index="${optIdx}" class="${btnClasses}">
+            <button type="button" data-opt-index="${optIdx}" class="${btnClasses}" ${isView ? 'disabled aria-disabled="true"' : ''}>
               <div class="flex items-center gap-3 min-w-0">
                 <span class="${badgeClasses}">${BENGALI_OPTION_LABELS[optIdx]}</span>
                 <span class="break-words leading-snug">${escapeHtml(optText)}</span>
@@ -4125,7 +4135,7 @@
 
         // Card Footer: Reveal Toggle (Practice Mode only)
         let footerControlsHtml = '';
-        if (!isExam) {
+        if (isHidden) {
           footerControlsHtml = `
             <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
               <button type="button" data-action="toggle-reveal" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${isRevealed ? 'bg-slate-100 text-slate-700 hover:bg-slate-200' : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100'}">
@@ -4214,7 +4224,9 @@
       // 7. OPTION CLICK & INTERACTION HANDLERS
       // -----------------------------------------------------------------------
       function handleOptionClick(mcqId, chosenIdx) {
-        if (state.mode === 'practice') {
+        if (state.mode === 'view') {
+          return;
+        } else if (state.mode === 'hidden') {
           state.practiceProgress[mcqId] = {
             selectedIndex: chosenIdx,
             revealed: true
@@ -4248,23 +4260,38 @@
         if (state.mode === newMode) return;
         state.mode = newMode;
 
-        const btnPractice = document.getElementById('mode-btn-practice');
+        const btnView = document.getElementById('mode-btn-view');
+        const btnHidden = document.getElementById('mode-btn-hidden');
         const btnExam = document.getElementById('mode-btn-exam');
         const examBar = document.getElementById('live-exam-bar');
         const practiceSubbar = document.getElementById('practice-subbar');
+        const practiceSubbarText = document.getElementById('practice-subbar-text');
+        const resetPracticeBtn = document.getElementById('btn-reset-practice-attempts');
 
         if (newMode === 'exam') {
           btnExam.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-indigo-600 text-white shadow-sm';
-          btnPractice.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
+          btnView.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
+          btnHidden.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
           examBar.classList.remove('hidden');
           practiceSubbar.classList.add('hidden');
           resetExamState(false);
         } else {
           pauseExamTimer();
-          btnPractice.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
+          btnView.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
+          btnHidden.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
           btnExam.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
           examBar.classList.add('hidden');
           practiceSubbar.classList.remove('hidden');
+
+          if (newMode === 'view') {
+            btnView.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
+            practiceSubbarText.textContent = 'উত্তর ও ব্যাখ্যা সবসময় দেখা যাচ্ছে। ভিউ মোডে অপশনে ক্লিক করা যাবে না।';
+            resetPracticeBtn.classList.add('hidden');
+          } else {
+            btnHidden.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
+            practiceSubbarText.innerHTML = 'যেকোনো অপশনে ক্লিক করে উত্তর যাচাই করুন অথবা <span class="font-semibold text-indigo-600">“উত্তর ও ব্যাখ্যা দেখুন”</span> বাটনে ক্লিক করুন।';
+            resetPracticeBtn.classList.remove('hidden');
+          }
         }
 
         renderQuestions();
@@ -4741,7 +4768,8 @@
 
       function bindGlobalEvents() {
         // Mode switch buttons
-        document.getElementById('mode-btn-practice').addEventListener('click', () => switchMode('practice'));
+        document.getElementById('mode-btn-view').addEventListener('click', () => switchMode('view'));
+        document.getElementById('mode-btn-hidden').addEventListener('click', () => switchMode('hidden'));
         document.getElementById('mode-btn-exam').addEventListener('click', () => switchMode('exam'));
 
         // Search input
@@ -4836,6 +4864,8 @@
 
       // Initialize App on DOM Ready
       document.addEventListener('DOMContentLoaded', () => {
+        state.categories = [...DEFAULT_CATEGORIES];
+        state.questions = [...STARTER_QUESTIONS];
         bindGlobalEvents();
         updateTimerUI();
         renderAll();
