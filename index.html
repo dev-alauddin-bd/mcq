@@ -113,58 +113,36 @@
 
         <!-- Primary Action Toolbar -->
         <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-          <!-- Add New MCQ Button -->
-          <button id="btn-open-add-mcq" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-sm shadow-sm shadow-indigo-200 transition cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-            <span>নতুন প্রশ্ন যোগ করুন</span>
+          <button id="nav-home" type="button" class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+            হোম
           </button>
-
-          <!-- Export JSON Button -->
-          <button id="btn-export-json" type="button" title="প্রশ্নব্যাংক ব্যাকআপ ডাউনলোড করুন" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-medium text-sm transition cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            <span>Export JSON</span>
+          <button id="nav-management" type="button" class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-sm transition cursor-pointer">
+            প্রশ্ন ব্যবস্থাপনা
           </button>
-
-          <!-- Import JSON Button -->
-          <label for="input-import-json" title="JSON ফাইল আপলোড করে প্রশ্ন যোগ করুন" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-medium text-sm transition cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-            </svg>
-            <span>Import JSON</span>
-            <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
-          </label>
-
-          <!-- Reset Demo Data Utility Button -->
-          <button id="btn-reset-demo" type="button" title="ডিফল্ট ডেমো প্রশ্ন ফিরিয়ে আনুন" class="inline-flex items-center justify-center p-2.5 rounded-xl bg-white hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-slate-200 transition cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
+          <button id="btn-reset-demo" type="button" title="ডিফল্ট ডেমো প্রশ্ন ফিরিয়ে আনুন" class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-600 border border-slate-200 font-semibold text-sm transition cursor-pointer">
+            রিফ্রেশ
           </button>
         </div>
       </div>
 
       <!-- Mode Switcher & Search Bar Row -->
-      <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div id="home-controls" class="mt-4 pt-4 border-t border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
         
         <!-- Segmented Mode Toggle -->
-        <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/80 self-start w-full sm:w-auto">
-          <button id="mode-btn-view" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-3 p-1 rounded-xl bg-slate-100 border border-slate-200/80 self-start w-full lg:w-auto">
+          <button id="mode-btn-view" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
             </svg>
             <span>রিডিং / ভিউ মোড</span>
           </button>
-          <button id="mode-btn-hidden" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">
+          <button id="mode-btn-hidden" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
             </svg>
             <span>হিডেন মোড</span>
           </button>
-          <button id="mode-btn-exam" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">
+          <button id="mode-btn-exam" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
@@ -258,7 +236,7 @@
   </section>
 
   <!-- Main Content Container -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+  <main id="home-page" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
     
     <!-- Dynamic Category Bar -->
     <div class="mb-6">
@@ -317,6 +295,63 @@
       </button>
     </div>
 
+  </main>
+
+  <!-- Separate Question Management Page -->
+  <main id="management-page" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+    <div class="mb-5">
+      <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">প্রশ্নব্যাংক সেটিংস</p>
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">প্রশ্ন ব্যবস্থাপনা</h2>
+      <p class="text-sm text-slate-500 mt-1">নতুন প্রশ্ন যোগ, JSON ইমপোর্ট ও ব্যাকআপ এক্সপোর্ট করুন।</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <section class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-xs">
+        <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+        </div>
+        <h3 class="font-bold text-slate-900">নতুন প্রশ্ন</h3>
+        <p class="text-sm text-slate-500 mt-1 mb-4">প্রশ্ন, ৪টি অপশন, সঠিক উত্তর ও ব্যাখ্যা যোগ করুন।</p>
+        <button id="btn-open-add-mcq" type="button" class="w-full px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition cursor-pointer">
+          নতুন প্রশ্ন যোগ করুন
+        </button>
+      </section>
+
+      <section class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-xs">
+        <div class="w-11 h-11 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+        </div>
+        <h3 class="font-bold text-slate-900">JSON ইমপোর্ট</h3>
+        <p class="text-sm text-slate-500 mt-1 mb-4">আগে সংরক্ষিত ব্যাকআপ ফাইল থেকে প্রশ্ন আনুন।</p>
+        <label for="input-import-json" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm transition cursor-pointer">
+          Import JSON
+          <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+      </section>
+
+      <section class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-xs">
+        <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+        </div>
+        <h3 class="font-bold text-slate-900">JSON এক্সপোর্ট</h3>
+        <p class="text-sm text-slate-500 mt-1 mb-4">বর্তমান প্রশ্নব্যাংকের নিরাপদ ব্যাকআপ ডাউনলোড করুন।</p>
+        <button id="btn-export-json" type="button" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition cursor-pointer">
+          Export JSON
+        </button>
+      </section>
+    </div>
+
+    <div class="mt-4 flex justify-start">
+      <button id="management-back-home" type="button" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-sm transition cursor-pointer">
+        হোমে ফিরে যান
+      </button>
+    </div>
   </main>
 
   <!-- Footer -->
@@ -4767,6 +4802,34 @@
       }
 
       function bindGlobalEvents() {
+        const showPage = (pageName) => {
+          const homePage = document.getElementById('home-page');
+          const managementPage = document.getElementById('management-page');
+          const homeControls = document.getElementById('home-controls');
+          const liveExamBar = document.getElementById('live-exam-bar');
+          const navHome = document.getElementById('nav-home');
+          const navManagement = document.getElementById('nav-management');
+
+          const isHome = pageName === 'home';
+          homePage.classList.toggle('hidden', !isHome);
+          managementPage.classList.toggle('hidden', isHome);
+          homeControls.classList.toggle('hidden', !isHome);
+          liveExamBar.classList.toggle('hidden', !isHome || state.mode !== 'exam');
+
+          navHome.className = isHome
+            ? 'inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm shadow-sm transition cursor-pointer'
+            : 'inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-sm transition cursor-pointer';
+          navManagement.className = !isHome
+            ? 'inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm shadow-sm transition cursor-pointer'
+            : 'inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-sm transition cursor-pointer';
+          window.history.replaceState(null, '', isHome ? '#home' : '#management');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        document.getElementById('nav-home').addEventListener('click', () => showPage('home'));
+        document.getElementById('nav-management').addEventListener('click', () => showPage('management'));
+        document.getElementById('management-back-home').addEventListener('click', () => showPage('home'));
+
         // Mode switch buttons
         document.getElementById('mode-btn-view').addEventListener('click', () => switchMode('view'));
         document.getElementById('mode-btn-hidden').addEventListener('click', () => switchMode('hidden'));
@@ -4869,6 +4932,11 @@
         bindGlobalEvents();
         updateTimerUI();
         renderAll();
+        if (window.location.hash === '#management') {
+          document.getElementById('nav-management').click();
+        } else {
+          document.getElementById('nav-home').click();
+        }
       });
     })();
   </script>
