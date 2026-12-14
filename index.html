@@ -305,7 +305,7 @@
       <p class="text-sm text-slate-500 mt-1">নতুন প্রশ্ন যোগ, JSON ইমপোর্ট ও ব্যাকআপ এক্সপোর্ট করুন।</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
       <section class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-xs">
         <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -344,6 +344,23 @@
         <button id="btn-export-json" type="button" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition cursor-pointer">
           Export JSON
         </button>
+      </section>
+
+      <section class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-xs">
+        <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+        <h3 class="font-bold text-slate-900">নতুন পরীক্ষার প্রশ্ন খুঁজুন</h3>
+        <p class="text-sm text-slate-500 mt-1 mb-3">অফিসিয়াল/বিশ্বস্ত ওয়েব সূত্রে সাম্প্রতিক প্রশ্ন খুঁজুন।</p>
+        <div class="space-y-2">
+          <input id="latest-search-text" type="text" placeholder="পরীক্ষা ও চাকরির নাম" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-indigo-500" />
+          <input id="latest-search-year" type="text" inputmode="numeric" placeholder="সাল (যেমন: ২০২৬)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-indigo-500" />
+          <button id="btn-latest-search" type="button" class="w-full px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm transition cursor-pointer">
+            ব্রাউজারে খুঁজুন
+          </button>
+        </div>
       </section>
     </div>
 
@@ -445,6 +462,35 @@
         <div>
           <label for="mcq-explanation" class="block text-sm font-semibold text-slate-700 mb-1.5">উত্তরের ব্যাখ্যা (Explanation)</label>
           <textarea id="mcq-explanation" rows="3" placeholder="সঠিক উত্তরের বিস্তারিত ব্যাখ্যা বা প্রাসঙ্গিক তথ্য লিখুন (ঐচ্ছিক তবে পরীক্ষার প্রস্তুতির জন্য অত্যন্ত কার্যকর)..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition"></textarea>
+        </div>
+
+        <!-- Exam Appearance Metadata -->
+        <div class="rounded-2xl border border-indigo-100 bg-indigo-50/40 p-4">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <p class="text-sm font-bold text-slate-800">কোন পরীক্ষায় এসেছে</p>
+              <p class="text-xs text-slate-500 mt-0.5">একাধিক হলে কমা দিয়ে লিখুন</p>
+            </div>
+            <span class="text-[11px] font-semibold px-2 py-1 rounded-md bg-white border border-indigo-100 text-indigo-700">ঐচ্ছিক</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="mcq-exam-name" class="block text-xs font-semibold text-slate-700 mb-1">পরীক্ষার নাম</label>
+              <input id="mcq-exam-name" type="text" placeholder="যেমন: ৪৬তম বিসিএস প্রিলি" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="mcq-job-name" class="block text-xs font-semibold text-slate-700 mb-1">চাকরি/পদ</label>
+              <input id="mcq-job-name" type="text" placeholder="যেমন: বিভিন্ন ক্যাডার" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="mcq-exam-year" class="block text-xs font-semibold text-slate-700 mb-1">সাল</label>
+              <input id="mcq-exam-year" type="text" inputmode="numeric" placeholder="যেমন: ২০২৪" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="mcq-source-url" class="block text-xs font-semibold text-slate-700 mb-1">যাচাইকৃত উৎসের লিংক</label>
+              <input id="mcq-source-url" type="url" placeholder="https://..." class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-indigo-500" />
+            </div>
+          </div>
         </div>
 
         <!-- Form Actions -->
@@ -3904,6 +3950,30 @@
           .replace(/'/g, '&#039;');
       }
 
+      function normalizeExamRecords(mcq) {
+        if (Array.isArray(mcq.examRecords)) {
+          return mcq.examRecords
+            .filter((record) => record && (record.examName || record.jobName || record.year))
+            .map((record) => ({
+              examName: String(record.examName || '').trim(),
+              jobName: String(record.jobName || '').trim(),
+              year: String(record.year || '').trim(),
+              sourceUrl: String(record.sourceUrl || '').trim()
+            }));
+        }
+
+        if (mcq.examName || mcq.jobName || mcq.year || mcq.sourceUrl) {
+          return [{
+            examName: String(mcq.examName || '').trim(),
+            jobName: String(mcq.jobName || '').trim(),
+            year: String(mcq.year || '').trim(),
+            sourceUrl: String(mcq.sourceUrl || '').trim()
+          }];
+        }
+
+        return [];
+      }
+
       function generateId() {
         return 'mcq_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 7);
       }
@@ -3974,7 +4044,11 @@
           const inOptions = q.options.some((opt) => opt.toLowerCase().includes(kw));
           const inExp = (q.explanation || '').toLowerCase().includes(kw);
           const inCat = q.category.toLowerCase().includes(kw);
-          return inQuestion || inOptions || inExp || inCat;
+          const inExamData = normalizeExamRecords(q).some((record) =>
+            [record.examName, record.jobName, record.year, record.sourceUrl]
+              .some((value) => value.toLowerCase().includes(kw))
+          );
+          return inQuestion || inOptions || inExp || inCat || inExamData;
         });
       }
 
@@ -4060,6 +4134,15 @@
         const isExam = state.mode === 'exam';
         const pState = state.practiceProgress[mcq.id] || { selectedIndex: null, revealed: false };
         const examSelected = state.exam.answers[mcq.id] !== undefined ? state.exam.answers[mcq.id] : null;
+        const examRecords = normalizeExamRecords(mcq);
+        const examPillsHtml = examRecords.map((record) => {
+          const labelParts = [record.year, record.examName, record.jobName].filter(Boolean);
+          const label = labelParts.join(' • ');
+          const pill = `<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 font-semibold text-xs border border-amber-200">${escapeHtml(label)}</span>`;
+          return record.sourceUrl
+            ? `<a href="${escapeHtml(record.sourceUrl)}" target="_blank" rel="noopener noreferrer" title="যাচাইকৃত উৎস দেখুন" class="inline-flex">${pill}</a>`
+            : pill;
+        }).join('');
 
         const selectedIndex = isExam ? examSelected : pState.selectedIndex;
         const isAnswered = selectedIndex !== null;
@@ -4079,6 +4162,7 @@
               <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 font-semibold text-xs border border-teal-100">
                 ${escapeHtml(mcq.category)}
               </span>
+              ${examPillsHtml}
               ${isExam && isAnswered ? `
                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold ${selectedIndex === mcq.correctIndex ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">
                   ${selectedIndex === mcq.correctIndex ? '✓ সঠিক (+১)' : `✕ ভুল (-${toBnNum(state.exam.negativeMark)})`}
@@ -4500,6 +4584,10 @@
         document.getElementById('modal-mcq-title').textContent = 'নতুন প্রশ্ন যোগ করুন';
         document.getElementById('mcq-edit-id').value = '';
         document.getElementById('form-mcq-builder').reset();
+        document.getElementById('mcq-exam-name').value = '';
+        document.getElementById('mcq-job-name').value = '';
+        document.getElementById('mcq-exam-year').value = '';
+        document.getElementById('mcq-source-url').value = '';
 
         const defaultCat = state.activeCategory !== 'ALL' ? state.activeCategory : state.categories[0];
         populateCategorySelectDropdown(defaultCat);
@@ -4527,6 +4615,13 @@
         if (radio) radio.checked = true;
 
         document.getElementById('mcq-explanation').value = target.explanation || '';
+        const examRecords = normalizeExamRecords(target);
+        const record = examRecords[0] || {};
+        document.getElementById('mcq-exam-name').value =
+          examRecords.map((item) => item.examName).filter(Boolean).join(', ');
+        document.getElementById('mcq-job-name').value = record.jobName || '';
+        document.getElementById('mcq-exam-year').value = record.year || '';
+        document.getElementById('mcq-source-url').value = record.sourceUrl || '';
         document.getElementById('modal-mcq-builder').classList.remove('hidden');
       }
 
@@ -4550,6 +4645,19 @@
         const checkedRadio = document.querySelector('input[name="correctOption"]:checked');
         const correctIndex = checkedRadio ? Number(checkedRadio.value) : 0;
         const explanation = document.getElementById('mcq-explanation').value.trim();
+        const examNames = document.getElementById('mcq-exam-name').value
+          .split(',')
+          .map((name) => name.trim())
+          .filter(Boolean);
+        const jobName = document.getElementById('mcq-job-name').value.trim();
+        const examYear = document.getElementById('mcq-exam-year').value.trim();
+        const sourceUrl = document.getElementById('mcq-source-url').value.trim();
+        const examRecords = examNames.map((examName) => ({
+          examName,
+          jobName,
+          year: examYear,
+          sourceUrl
+        }));
 
         if (!category || !question || options.some((o) => !o)) {
           showToast('অনুগ্রহ করে প্রশ্ন এবং ৪টি অপশনই পূরণ করুন।', 'error');
@@ -4566,7 +4674,8 @@
               question,
               options,
               correctIndex,
-              explanation
+              explanation,
+              examRecords
             };
             showToast('প্রশ্নটি সফলভাবে আপডেট করা হয়েছে!');
           }
@@ -4578,7 +4687,8 @@
             question,
             options,
             correctIndex,
-            explanation
+            explanation,
+            examRecords
           };
           state.questions.unshift(newMcq);
           showToast('নতুন প্রশ্ন সফলভাবে যোগ করা হয়েছে!');
@@ -4758,7 +4868,8 @@
                     question: item.question.trim(),
                     options: item.options.map((o) => String(o).trim()),
                     correctIndex: Math.min(3, Math.max(0, Number(item.correctIndex))),
-                    explanation: item.explanation ? String(item.explanation).trim() : ''
+                    explanation: item.explanation ? String(item.explanation).trim() : '',
+                    examRecords: normalizeExamRecords(item)
                   });
                   addedCount++;
                 }
@@ -4829,6 +4940,17 @@
         document.getElementById('nav-home').addEventListener('click', () => showPage('home'));
         document.getElementById('nav-management').addEventListener('click', () => showPage('management'));
         document.getElementById('management-back-home').addEventListener('click', () => showPage('home'));
+        document.getElementById('btn-latest-search').addEventListener('click', () => {
+          const examText = document.getElementById('latest-search-text').value.trim();
+          const yearText = document.getElementById('latest-search-year').value.trim();
+          if (!examText) {
+            showToast('পরীক্ষা বা চাকরির নাম লিখুন।', 'error');
+            document.getElementById('latest-search-text').focus();
+            return;
+          }
+          const query = encodeURIComponent(`${examText} ${yearText} প্রশ্ন সমাধান অফিসিয়াল`);
+          window.open(`https://www.google.com/search?q=${query}`, '_blank', 'noopener,noreferrer');
+        });
 
         // Mode switch buttons
         document.getElementById('mode-btn-view').addEventListener('click', () => switchMode('view'));
